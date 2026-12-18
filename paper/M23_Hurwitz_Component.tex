@@ -1,0 +1,1993 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[letterpaper,left=1in,right=1in,top=0.68in,bottom=0.68in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,amscd}
+\usepackage{mathrsfs}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev,capitalise]{cleveref}
+\allowdisplaybreaks
+\setlength{\parskip}{0.18em}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 1pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\crefname{theorem}{Theorem}{Theorems}
+\Crefname{theorem}{Theorem}{Theorems}
+\crefname{proposition}{Proposition}{Propositions}
+\Crefname{proposition}{Proposition}{Propositions}
+\crefname{lemma}{Lemma}{Lemmas}
+\Crefname{lemma}{Lemma}{Lemmas}
+\crefname{corollary}{Corollary}{Corollaries}
+\Crefname{corollary}{Corollary}{Corollaries}
+\crefname{definition}{Definition}{Definitions}
+\Crefname{definition}{Definition}{Definitions}
+\crefname{remark}{Remark}{Remarks}
+\Crefname{remark}{Remark}{Remarks}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Pone}{\mathbb P^1}
+\newcommand{\M}{M_{23}}
+\newcommand{\Ni}{\operatorname{Ni}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\indp}{\operatorname{ind}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\GQ}{G_{\Q}}
+\newcommand{\ct}{\operatorname{ct}}
+
+\Urlmuskip=0mu plus 1mu
+\makeatletter
+\newcommand{\frontnote}[1]{\insert\footins{\reset@font\footnotesize\interlinepenalty\interfootnotelinepenalty\splittopskip\footnotesep\splitmaxdepth\dp\strutbox\floatingpenalty\@MM\hsize\columnwidth\@parboxrestore\noindent\rule\z@\footnotesep\ignorespaces#1\strut\par}}
+\makeatother
+
+\hypersetup{
+  pdftitle={Galois Covers of M23 over Q: A Positive-Dimensional Approach - Braid-Orbit Reconstruction, Exact Clutching, Algebraic Collision Tails, and Six-Branch Refinements},
+  pdfauthor={Spencer Harkness Bromberg and Alexander Xavier Bromberg},
+  pdfsubject={Positive-dimensional Hurwitz geometry for M23: braid-orbit reconstruction, exact clutching, collision tails, and six-branch refinements},
+  pdfkeywords={Mathieu group M23; inverse Galois problem; Hurwitz spaces; Nielsen classes; braid orbits; admissible covers; branch-cycle lemma; arithmetic monodromy; Belyi maps; computational group theory; computational certificates},
+}
+
+\begin{document}
+\begin{center}
+{\large\bfseries Galois Covers of $M_{23}$ over $\mathbb Q$: A Positive-Dimensional Approach\par}
+\vspace{0.12em}
+{\small Braid-Orbit Reconstruction, Exact Clutching, Algebraic Collision Tails, and Six-Branch Refinements\par}
+\vspace{0.35em}
+{\footnotesize Spencer Harkness Bromberg and Alexander Xavier Bromberg\par}
+\vspace{0.10em}
+{\footnotesize August 19, 2026; revised December 18, 2026\par}
+\end{center}
+\vspace{0.22em}
+\frontnote{\emph{DOI:} \href{https://doi.org/10.5281/zenodo.25380479}{10.5281/zenodo.25380479}.\\ \emph{2020 Mathematics Subject Classification:} Primary 12F12; Secondary 14H30, 14H10, 20D08, 20F36, 11R32, 11Y40.\\ \emph{Keywords:} Mathieu group $M_{23}$; inverse Galois problem; Hurwitz spaces; Nielsen classes; braid orbits; admissible covers; branch-cycle lemma; arithmetic monodromy; Belyi maps; computational group theory; computational certificates.}
+
+\begin{abstract}
+For $M_{23}\leq S_{23}$, the ordered passport $(2A,2A,3A,5A)$ has exactly $980$ generating inner Nielsen classes in one pure-braid orbit and gives a genus-$119$ cross-ratio cover.  The all-orderings orbit has $11{,}760$ states; a free Klein-four quotient gives a degree-$2940$, genus-$43$ reduced $j$-line cover with $406$ cusps.  The real-boundary computation certifies eight individual $\Q$-rational boundary points.  The curve has finitely many rational points, since its genus is $119$; the cross-ratio cover has geometric monodromy $A_{980}$ and arithmetic monodromy $S_{980}$, so outside a thin set every rational interior fiber is a field whose normal closure has Galois group $S_{980}$; each interior point gives a regular $M_{23}$-realization over its residue field.  The distinguished points over the $3A$ and $5A$ values give each cover a canonical model, so every interior fiber algebra is the algebra of $980$ canonical coefficient vectors.  The curve has no rational point over the harmonic values $2$, $-1$ and $1/2$, or over a set of rational parameters of density one cut out by the width-one boundary fields $\Q(\sqrt{-15})$ and $\Q(i,\sqrt5)$.
+
+For the five-branch passport $(2A,2A,2A,2A,3A)$, an independent computation gives a connected $21{,}456$-state colored component.  All six equal-$2A$ collision divisors have $980$ width-five cycles, and admissible-cover clutching identifies every normalized width-five component with the complete genus-$119$ four-branch curve.  The published $(2A,23A,23B)$ tuple admits a generating five-branch refinement.  A common six-branch class $(2A^3,3A^3)$ joins the two five-branch components through an exact $14$-move colored braid word and rational collision tails.  A generating $2A^{10}$ refinement has source genus $18$; an exact $29{,}005$-move $B_{10}$ word connects its $2+4+4$ contraction to the published three-point tuple, while a separate $h$-equivariant ten-involution refinement fuses by five pairs into the verified five-branch component.
+
+The width-one mixed boundary has degree $18$ and genus zero over the colored $j$-line. Its ordered pullback has genus one.  On the canonical ten-state cell, the central deck involution gives the phase pairing commuting with $q_1$, while the native return conjugates $q_1$ to $q_1^{-1}$ and yields a dihedral order-$10$ action.  The associated set-stabilizer base change produces a degree-$10$ Hurwitz subcover, a degree-$5$ quotient of genus $27$, and the comparison morphism $\mathfrak B_H$.  The carrier $\beta_{10}(t)=1-(1-t^2)^5$ quotients to $\beta_5(t)=1-(1-t)^5$.  The colored width-$11$ locus consists of four transitive degree-$66$, genus-zero components paired by an explicit inverse-return involution.  The marked clutching maps are constructed over $\Q$, with explicit local smoothings.
+\end{abstract}
+
+\section{Introduction}
+
+The inverse Galois problem asks whether a finite group occurs as the Galois group of a finite extension of $\Q$, and more strongly whether it occurs regularly over $\Q(t)$.  Huang, Jackson, Lee, Poonen, Pries, and Zhang proved the case of $M_{23}$ through the non-rigid three-point class triple
+\[
+ (2A,23A,23B).
+\]
+Their Nielsen class has seven elements, the associated degree-$23$ quotient curve has genus $4$, and their reconstruction yields an explicit regular $M_{23}$-extension over $\Q(t)$ together with explicit degree-$23$ specializations over $\Q$ \cite{HuangEtAl}.  On that genus-$4$ curve, the $23A$ and $23B$ points are the two totally ramified points over $t^2+23=0$, conjugate over $\Q(\sqrt{-23})$, and \cite{Tetragonal} gives its degree-$4$ pencil, normalized symmetrically at those points, and an exact equation of bidegree $(4,23)$ over $\Q$.
+
+The class vector
+\[
+ \mathbf C_4=(2A,2A,3A,5A)
+\]
+defines a positive-dimensional Hurwitz problem with a degree-$980$, genus-$119$ ordered component.  The five-branch vector
+\[
+ \mathbf C_5=(2A,2A,2A,2A,3A)
+\]
+defines a $21{,}456$-state colored component whose width-five boundary returns the four-branch curve.  The explicit three-point tuple also admits a five-branch refinement of type $(2A,3A,3A,3A,3A)$.  A six-branch common refinement and a ten-involution refinement connect these constructions through exact braid and clutching maps.
+
+H\"afner records the numerical invariants $980$ and $119$ for the four-branch component \cite{Haefner}.  The computations below independently reconstruct the complete four-branch generating Nielsen class, determine the ordered and reduced permutation geometry, reconstruct the $21{,}456$-state five-branch component, prove the full six-direction width-five boundary by exact clutching and equal-class braid symmetry, construct the six- and ten-branch common refinements, and give explicit rational models for all collision tails used in those refinements.
+
+The all-orderings orbit has $11{,}760$ states, and its free Klein-four quotient has degree $2940$, genus $43$, and $406$ cusps.  The real-boundary computation identifies eight individual $\Q$-rational boundary points, and the cross-ratio cover has geometric monodromy $A_{980}$ and arithmetic monodromy $S_{980}$.  The distinguished points over the $3A$ and $5A$ values give every cover a canonical model; the width-one boundary fields $\Q(\sqrt{-15})$ and $\Q(i,\sqrt5)$ exclude rational points over a set of rational parameters of density one, and the harmonic fibers $\lambda=2,-1,1/2$ carry none.  At the five-branch boundary, the exact finite calculations also isolate the degree-$18$, genus-zero mixed carrier, the canonical ten-state stabilizer pullback, and the four degree-$66$, genus-zero width-$11$ components.
+
+The rational points exhibited here lie on the boundary.  In the interior, $C(\Q)$ is finite, and rational points are excluded over a set of rational parameters of density one and over the harmonic fibers.  The rational tails and the smoothings over local charts of \cref{sec:mobility} are statements at the boundary of the five-branch surface.
+
+For broader inverse-Galois background and braid methods, see \cite{MalleMatzat}; K\"onig computed this four-branch family numerically, including all $980$ covers over one base point, and found symmetrized braid-orbit genus $43$ \cite[\S5.3]{Koenig}; his computation starts from a degenerate cover modulo $17$, lifted to a number field of degree ten, and \cref{prop:order15-boundary} gives that cover exactly, with its field and its ten Nielsen classes.  He also records the five-branch Nielsen class of size $21{,}456$ with transitive braid action \cite[\S5.4]{Koenig}.  Fields of definition of Hurwitz components are treated in \cite{Seguin}.  The admissible-cover compactification originates in \cite{HarrisMumford} and is used below through the balanced twisted-cover and Hurwitz-space frameworks of \cite{AbramovichCortiVistoli,Wewers}.
+
+The cyclic degree-five cover
+\[
+ \beta_5(t)=1-(1-t)^5
+\]
+contributes a finite \'etale fixed/dual structure.  Its zero fiber contains a canonical rational direct factor and a complementary cyclotomic factor with quadratic inversion quotient.  The canonical ten-state cell has two exact involutions with distinct roles.  The phase pairing
+\[
+ \kappa_{\mathrm{pair}}(n,p)=(n,p+1)
+\]
+commutes with $q_1(n,p)=(n+1,p)$, agrees with the restriction of the central deck involution after the canonical set-stabilizer base change, and gives the algebraic model $\beta_{10}(t)=1-(1-t^2)^5\to\beta_5$.  The native braid return
+\[
+ \kappa_{\mathrm{ret}}(n,p)=(1-n,p+1)
+\]
+conjugates $q_1$ to $q_1^{-1}$ and supplies the dihedral ten-state return action.  The mixed boundary has degree $18$ and genus zero over the colored $j$-line; its width-$11$ locus consists of four degree-$66$, genus-zero components paired by an explicit inverse-return involution.  The ten-state set-stabilizer pullback, pair-clutching, and balanced-node deformation theory supply the corresponding global boundary and admissible-cover geometry.
+
+\paragraph{Chronology and independence.}
+The four-branch reconstruction, reduced $j$-line computation, boundary analysis, five-branch component, clutching calculations, and coefficient systems were developed independently of the construction of Huang, Jackson, Lee, Poonen, Pries, and Zhang.  Their August 2026 preprint \cite{HuangEtAl} prompted comparison with the published $(2A,23A,23B)$ tuple.  The resulting five-branch refinement, six-branch comparison bridge, and ten-involution comparison layer are identified explicitly in \cref{sec:mobility}; each takes the published tuple of \cite{HuangEtAl} as input.  This article offers a complementary study of the positive-dimensional Hurwitz geometry.
+
+\subsection{Main results}
+
+\begin{theorem}[Four-branch geometry and arithmetic]\label{thm:main}
+The ordered Hurwitz curve $C$ of type $(2A,2A,3A,5A)$ is a genus-$119$ curve over $\Q$ with finitely many rational points, and each interior point of $C$ gives a regular $M_{23}$-realization over its residue field.
+\begin{enumerate}[leftmargin=2.4em]
+\item[\textnormal{(i)}] The ordered inner and absolute Nielsen classes of type $(2A,2A,3A,5A)$ coincide, contain exactly $980$ generating classes, and form one pure-braid orbit.
+\item[\textnormal{(ii)}] The ordered cross-ratio cover has degree $980$ and genus $119$.  Its boundary passport gives a $\Q$-rational divisor of degree one, hence index and period one.  The real-boundary verification certifies eight individual $\Q$-rational boundary points, while the width-one degree-two divisors over $\lambda=1$ and $\lambda=\infty$ are both $\Spec\Q(\sqrt{-15})$.
+\item[\textnormal{(iii)}] The full all-orderings braid orbit has $11{,}760$ states.  A free Klein-four quotient has degree $2940$, genus $43$, and $406$ cusps.  Its reduced elliptic monodromy over $j=1728$ is fixed-point-free of type $2^{1470}$.
+\item[\textnormal{(iv)}] The four-branch ramification problem has an exact gauge-fixed system of $46$ coefficient equations in $46$ variables whose marked $M_{23}$ locus is finite \'etale of degree $2940$ over the punctured $\lambda$-line; the five-branch problem has $72$ coefficient equations.  The distinguished points over the $3A$ and $5A$ values give each cover one canonical model over its field of moduli, and the fiber algebra $A_a$ is the algebra of the $980$ canonical coefficient vectors over $a$.  The cross-ratio cover $C\to\Pone_\lambda$ has geometric monodromy $A_{980}$ and arithmetic monodromy $S_{980}$, so for rational $a$ outside a thin set the fiber algebra $A_a$ is a field of degree $980$ whose normal closure has Galois group $S_{980}$; since $C$ has genus $119$, $C(\Q)$ is finite.  Each interior point of $C$ gives a regular $M_{23}$-realization over its residue field, and $C$ has no rational point over the harmonic values $\lambda=2,-1,1/2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Five-branch boundary geometry]\label{thm:mainB}
+The colored $(2A^4,3A)$ component recovers $C$ on every width-five boundary divisor and carries the following explicit mixed-boundary structure.
+\begin{enumerate}[leftmargin=2.4em]
+\item[\textnormal{(v)}] The colored five-branch component of type $(2A,2A,2A,2A,3A)$ has $21{,}456$ states.  All six collision divisors among the four equal $2A$ labels carry $980$ width-five cycles, and clutching gives a bijection from each width-five stratum to the complete four-branch Nielsen class.
+\item[\textnormal{(vi)}] On the mixed boundary with normal inertia $q_4^2$, the fixed fiber has $18$ states and boundary monodromy group of order $92{,}897{,}280$.  Its unique nontrivial central deck involution acts freely on the $18$-sheet geometric fiber $F_{45}$.  The ten-state subset $R_{10}$ has an orbit of $126$ subsets; its set stabilizer has order $737{,}280$ and acts transitively on $R_{10}$ through a group of order $3840$.  The corresponding degree-$126$ finite \'etale base change produces a connected degree-$10$ Hurwitz subcover.  The central deck involution restricts exactly to $\kappa_{\mathrm{pair}}$ on $R_{10}$, and the connected degree-$5$ quotient has induced group $S_5$.  Quotient descent gives the comparison morphism $\mathfrak B_H$ of \cref{thm:comparison-morphism-final}.  The compactified base-change curve, ten-sheet subcover, and five-sheet quotient have genera $4$, $59$, and $27$, respectively.
+\item[\textnormal{(vii)}] The zero fiber of $\beta_5$ is the finite \'etale scheme
+\[
+ \Spec\Q\ \sqcup\ \Spec\Q(\zeta_5).
+\]
+Inversion fixes exactly the rational summand, whose primitive central projector has trace one.  On the complementary factor $\Q(\zeta_5)$, inversion has fixed field $\Q(\sqrt5)$ and defines a quadratic extension $\Q(\zeta_5)/\Q(\sqrt5)$.  After base change to $\Q(\sqrt5)$, the invariant algebra is the trivalent algebra $N^3=N$, with the fixed projector $e_0$ and the two Galois-exchanged projectors $e_\pm$.
+\item[\textnormal{(viii)}] The selected ten-state marking cell $\Delta_{10}=R_{10}$ has $q_1$-cycle type $5^2$.  Canonical rooting of the two five-cycles selects the fixed-point-free phase pairing $\kappa_{\mathrm{pair}}$ commuting with $q_1$ and gives
+\[
+ \Delta_{10}\cong\mathbb Z_5\times\mathbb Z_2,
+ \qquad q_1(n,p)=(n+1,p),\quad
+ \kappa_{\mathrm{pair}}(n,p)=(n,p+1).
+\]
+The five pairing fibers have cardinality two; $(I\pm\kappa_{\mathrm{pair}})/2$ have rank five.  The multiplier-$2$ lift $X(n,p)=(2n,p)$ has order four, commutes with $\kappa_{\mathrm{pair}}$, and satisfies $Xq_1X^{-1}=q_1^2$; the resulting action has order $40$ and its quotient by $\langle\kappa_{\mathrm{pair}}\rangle$ has order $20$ and type $F_{20}$.  The subgroup $\langle q_1,\kappa_{\mathrm{pair}}\rangle$ has order $10$ and is transitive, and the algebraic model $\beta_{10}(t)=1-(1-t^2)^5$ quotients through $v=t^2$ to $\beta_5(v)$.  The native return $\kappa_{\mathrm{ret}}(x)=d(c(x))$, where $d=q_1q_2q_1q_3q_2$ and $c$ is inverse reversal, preserves $\Delta_{10}$ and satisfies
+\[
+ \kappa_{\mathrm{ret}}(n,p)=(1-n,p+1),
+ \qquad
+ \kappa_{\mathrm{ret}}q_1\kappa_{\mathrm{ret}}=q_1^{-1}.
+\]
+Hence, $\langle q_1,\kappa_{\mathrm{ret}}\rangle\cong D_{10}$.
+\item[\textnormal{(ix)}] The mixed inertia $q_4^2$ has exactly $264$ width-$11$ cycles.  Their induced $q_1,q_2$ action has four transitive components of degree $66$.  On every component, the branch-cycle triple has cycle types
+\[
+ 3^{22},\qquad 2^{33},\qquad 3\,4^3 5^3 6^6,
+\]
+and genus zero.  The involution $\kappa_{11}=(q_1q_2q_3)c$ satisfies $\kappa_{11}q_4^2\kappa_{11}=(q_4^2)^{-1}$, fixes no width-$11$ cusp, and pairs the four components as $0\leftrightarrow2$ and $1\leftrightarrow3$.  Two components have node class $11A$ and two have $11B$; the two class unions are defined over $\Q(\sqrt{-11})$ and exchanged by its nontrivial automorphism.  Each component is defined over a quadratic extension of $\Q(\sqrt{-11})$: the $11A$ components over one and the $11B$ components over the other of the fields $\Q(\sqrt{-11},\sqrt{-11\pm4\sqrt{-11}})$, and the two components of each class are conjugate over $\Q(\sqrt{-11})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Refinements to the three-point realization]\label{thm:mainC}
+Explicit refinements over $\Q$ join the published three-point realization to the four- and five-branch components.
+\begin{enumerate}[leftmargin=2.4em]
+\item[\textnormal{(x)}] The published three-point tuple of type $(2A,23A,23B)$ has an exact generating five-branch refinement of type $(2A,3A,3A,3A,3A)$.  For either printed $23$-element, there are exactly $138$ ordered $3A\cdot3A$ factorizations; the ordered types $2A\cdot2A$, $2A\cdot3A$, and $3A\cdot2A$ each have factorization count zero.
+\item[\textnormal{(xi)}] The two five-branch components admit a common six-branch refinement of type $(2A^3,3A^3)$.  Within refinements using local classes in $\{2A,3A\}$ and one elementary fusion on each side, six branches are minimal.  The two specified collision faces land in the verified five-branch component and in the five-branch component containing the refinement of the published three-point tuple, respectively.
+\item[\textnormal{(xii)}] Both collision faces admit explicit $\Q$-defined genus-zero tail models whose restricted passports agree exactly with the degree-$23$ permutation data.
+\item[\textnormal{(xiii)}] The target five-branch seed admits a product-one generating $2A^{10}$ refinement of source genus $18$.  A $29{,}005$-move $B_{10}$ word reaches a ten-tuple whose $2+4+4$ contraction is simultaneously conjugate to the published three-point tuple.  Separately, the published tuple admits a ten-involution refinement equivariant under the explicit branch-cycle involution induced by $h$, and its five-pair fusion lies in the verified target five-branch component.
+\item[\textnormal{(xiv)}] A second $h$-equivariant refinement, obtained by nine local $B_4$ moves, fuses to a generating $(2A,2A,3A,2A,2A)$ tuple in the verified target component by a nine-move $B_5$ word.  One refined leaf $a$ has $\ord(ha)=5$; with $r=ha$, exactly three $x\in C_{M_{23}}(h)$ satisfy $x^2=h$ and $x^{-1}rx=r^2$, giving $D_{10}<F_{20}$.  Conjugation by $x$ multiplies the five cyclic positions of the ten markings $r^ih^p$ by $2$, a generator of $(\mathbb Z/5\mathbb Z)^\times$, and exchanging the pair whose product is the $3A$ entry inverts that entry.
+\item[\textnormal{(xv)}] For a fixed $2A$ element, the ordered factorization spaces satisfy
+\[
+ 3A\cdot3A:\ 1344+896+224+224,
+ \qquad
+ 2A\cdot2A:\ 84+14
+\]
+under the corresponding centralizer actions.  The five pair-fusion tails of the branch-cycle-equivariant refinement have arithmetic-genus contributions $4,4,2,4,4$ and explicit rational local models.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of \cref{thm:main,thm:mainB,thm:mainC}]
+Parts \textnormal{(i)}--\textnormal{(iii)} and \textnormal{(v)} follow from the finite computations in \cref{sec:four,sec:reduced,sec:five}, and the arithmetic divisor statement in \textnormal{(ii)} follows from \cref{thm:index-one,thm:rational-boundary,thm:local-fiber}.  Part \textnormal{(iv)} is \cref{sec:coefficients}: \cref{prop:coeff4,cor:canonical,thm:b27-target,thm:harmonic}.  Part \textnormal{(vi)} is \cref{prop:mixed-boundary-monodromy,thm:canonical-ten-pullback,lem:ten-state-arithmetic-stability,thm:comparison-morphism-final}; part \textnormal{(vii)} is \cref{prop:beta5-fixed-dual,prop:beta5-ledger}; part \textnormal{(viii)} is \cref{thm:dual-two-five-ledger,thm:ten-state-native-return}; part \textnormal{(ix)} is \cref{thm:width-eleven-boundary}.  Part \textnormal{(x)} is the exact class-factorization certificate of \cref{thm:three-five-refinement}, part \textnormal{(xi)} is \cref{thm:six-bridge}, part \textnormal{(xii)} is \cref{thm:collision-tails}, part \textnormal{(xiii)} is \cref{thm:ten-involution}, part \textnormal{(xiv)} is \cref{thm:arithmetic-stabilization}, and part \textnormal{(xv)} is \cref{prop:factorization-orbits,prop:five-pair-tail-ledger}.
+\end{proof}
+
+\subsection{Comparison with the three-point realization}
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}}
+\toprule
+ & Huang--Jackson--Lee--Poonen--Pries--Zhang & Degree-$980$ construction \\
+\midrule
+Branch data & $(2A,23A,23B)$ & $(2A,2A,3A,5A)$, $(2A)^4,3A$, $(2A,3A^4)$, and $2A^{10}$ refinements \\
+Branch count & $3$ & $4$, $5$, $6$, and $10$ \\
+Primary finite object & $7$ Nielsen points & $980$- and $21{,}456$-state braid components \\
+Primary geometry & degree-$23$ quotient of genus $4$, with exact tetragonal model \cite{Tetragonal} & ordered genus-$119$ curve and reduced genus-$43$ quotient \\
+Arithmetic output & explicit regular extension and polynomial & canonical models, width-one boundary fields, density-one and harmonic-fiber exclusion; exact Hurwitz and collision geometry \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The two constructions use different Nielsen data and different finite moduli objects.  Huang--Jackson--Lee--Poonen--Pries--Zhang supply an explicit regular realization and polynomial; the degree-$980$ construction supplies complementary positive-dimensional Hurwitz geometry and a controlled four-to-five boundary correspondence.
+
+\section{The four-branch component}\label{sec:four}
+
+Permutations act on the right, so $i^{xy}=(i^x)^y$.  Fix the product-one generating tuple
+\begin{align*}
+ g_1={}&(1\,7)(2\,20)(4\,11)(5\,10)(6\,18)(9\,21)(16\,23)(17\,22),\\
+ g_2={}&(1\,20)(2\,7)(5\,10)(6\,9)(8\,14)(13\,19)(17\,22)(18\,21),\\
+ g_3={}&(1\,21\,2)(3\,23\,14)(4\,16\,18)(5\,8\,9)(6\,12\,22)(13\,15\,20),\\
+ g_4={}&(2\,6\,22\,12\,21)(3\,8\,5\,18\,23)(4\,9\,14\,16\,11)(7\,20\,15\,19\,13).
+\end{align*}
+The tuple has class type $(2A,2A,3A,5A)$, generates $M_{23}$, and has product one.
+
+\begin{theorem}[Complete ordered Nielsen component]\label{thm:orbit}
+The ordered inner and absolute Nielsen classes coincide, contain exactly $980$ generating classes, and form one pure-braid orbit.  The ordered cross-ratio cover is connected of degree $980$.
+\end{theorem}
+
+\begin{proof}[Computational proof]
+The primary verifier canonicalizes simultaneous sheet relabeling, closes the printed generating seed under the three pure point-push operators and their inverses, verifies the Artin relations, and obtains one orbit of size $980$.  Hurwitz moves carry the printed generating tuple to every state in that orbit, so every state generates $M_{23}$.  Independently, the exhaustiveness verifier fixes a $5A$ entry and tests all $3{,}795^2=14{,}402{,}025$ ordered pairs from $2A\times2A$.  It finds $14{,}700$ transitive solutions; the centralizer of the fixed $5A$ element has order $15$ and acts freely, giving exactly $980$ transitive inner classes.  Hence, the already constructed $980$ generating classes exhaust the transitive Nielsen class.  Since $N_{S_{23}}(M_{23})=M_{23}$ \cite{Atlas}, inner and absolute equivalence agree in the natural action.  Section~\ref{sec:repro} lists the scripts.
+\end{proof}
+
+\begin{corollary}[$\Q$-model of the ordered component]\label[corollary]{cor:q-model}
+The ordered Hurwitz component of \cref{thm:orbit}, its cross-ratio map, and its compactification $C$ are defined over $\Q$.
+\end{corollary}
+
+\begin{proof}
+The classes $2A$, $3A$, and $5A$ are rational conjugacy classes of $M_{23}$ \cite{Atlas}.  The branch-cycle action of $G_{\Q}$ therefore preserves the ordered Nielsen class.  Since \cref{thm:orbit} proves that the complete generating Nielsen class is one braid orbit, Galois preserves that connected Hurwitz component.  Standard Hurwitz-space descent then gives the component, its ordered cross-ratio morphism, and the compactification over $\Q$ \cite{FriedVolklein}.
+\end{proof}
+
+\begin{proposition}[Ordered passport and genus]\label[proposition]{prop:genus119}
+The ordered branch values are $(\lambda,0,1,\infty)$, in the printed class order. The moving point therefore meets the other involution at zero.
+The three ordered peripheral permutations have cycle types
+\[
+ 1^{24}2^{136}3^{178}5^{30},
+\]
+\[
+ 1^{2}2^{21}3^{16}4^{41}5^{46}7^{38}8^{12}11^{12},
+\]
+and the same second type again.  Their indices are $612,792,792$, so the compactified ordered curve $C$ has genus $119$.
+\end{proposition}
+
+\begin{proof}
+The cycle counts are $368,188,188$.  Riemann--Hurwitz gives
+\[
+ 2g(C)-2=-2\cdot980+612+792+792=236.
+\]
+\end{proof}
+
+\subsection{Boundary divisors and period-index information}
+
+For $a\in\{0,1,\infty\}$ and $e\geq1$, let $D_{a,e}$ be the sum of geometric points in the compactified fiber over $a$ having ramification index $e$.  By \cref{cor:q-model}, each $D_{a,e}$ is $\Q$-rational because the cross-ratio map and the ramification index are Galois invariant.
+
+\begin{proposition}[Boundary divisor degrees]\label[proposition]{prop:boundary-table}
+The nonzero degrees are
+\[
+\begin{array}{c|rrrrrrrr}
+\toprule
+ a & e=1&e=2&e=3&e=4&e=5&e=7&e=8&e=11\\
+\midrule
+ 0       &24&136&178&0 &30&0 &0 &0\\
+ 1       & 2& 21& 16&41&46&38&12&12\\
+ \infty  & 2& 21& 16&41&46&38&12&12\\
+\bottomrule
+\end{array}
+\]
+\end{proposition}
+
+\begin{theorem}[Index and period one]\label{thm:index-one}
+Since $D_{1,1}$ and $D_{1,2}$ are $\Q$-rational, the divisor
+\[
+ \Delta=11D_{1,1}-D_{1,2}
+\]
+is $\Q$-rational and has degree one.  Consequently,
+\[
+ \operatorname{ind}_{\Q}(C)=\operatorname{per}_{\Q}(C)=1,
+ \qquad \Pic^1(C)(\Q)\neq\varnothing.
+\]
+\end{theorem}
+
+\begin{proof}
+The degrees in \cref{prop:boundary-table} give $\deg\Delta=11\cdot2-21=1$.  The degrees of rational zero-cycles generate the index subgroup, while the degree of rational divisor classes generates the period subgroup.  Both subgroups therefore contain $1$.
+\end{proof}
+
+\begin{theorem}[Rational boundary points]\label{thm:rational-boundary}
+The compactified ordered curve has at least eight individually $\Q$-rational boundary points.  In the one-based canonical enumeration, they are
+\[
+ 281,372,823,837\quad(\lambda=1),\qquad
+ 20,770,818,973\quad(\lambda=\infty).
+\]
+The width-one divisors $D_{1,1}$ and $D_{\infty,1}$ are spectra of imaginary quadratic fields, identified in \cref{thm:local-fiber}.  Consequently, $C(\Q)\neq\varnothing$.
+\end{theorem}
+
+\begin{proof}[Computational proof]
+The exact real-boundary verifier constructs the unique complex-conjugation permutation on the ordered Nielsen fiber over a base point in $(-\infty,0)$, with cycle type $1^{26}2^{477}$; over $(0,1)$ and $(1,\infty)$ the real sheet counts are $26$ and $30$, and the boundary fixed-point counts are $26,28,28$.  The stable boundary signature records ramification index, node order, component monodromy group orders, and degree-$23$ orbit partitions.  Exactly eight real boundary points have signatures occurring once in their rational boundary fiber, so Galois invariance of the signature fixes each of those eight points individually.  The degree-two width-one divisors over $\lambda=1$ and $\lambda=\infty$ have empty real support, so each is an imaginary quadratic field. Here each label is the least sheet number on an inertia cycle. The two sides are distinguished by their ordered labels. On each normalized side, the geometric monodromy group of the whole inverse image is preserved up to relabeling under field conjugation by functoriality of the geometric Galois closure. Its orbit sizes are the degrees of the connected components. Node order and ramification index are likewise invariant. Multiplicities are taken over the entire geometric fiber, before restricting to its real points.
+\end{proof}
+
+\begin{remark}[Boundary and interior arithmetic]
+Index one records the rational divisor-class statement.  The eight singleton boundary signatures separately certify $C(\Q)\neq\varnothing$.  Interior specialization is governed by the fiber-algebra criterion in \cref{thm:b27-target}.
+\end{remark}
+
+\section{Universal coefficient reconstruction targets}\label{sec:coefficients}
+
+\subsection{Four branches}
+Use the target coordinate $y=1-z$, where $z$ is the ordered coordinate of \cref{prop:genus119}. Thus $3A$ lies over $0$, the fixed $2A$ over $1$, $5A$ over $\infty$, and the moving $2A$ over $u=1-\lambda$. The four-branch equation files call $u$ \texttt{lambda}. Place one simple pole at $x=\infty$. Put
+\begin{align*}
+ A_3&=x^6+a_4x^4+a_3x^3+a_2x^2+a_1x+a_0,
+ &A_1&=x^5+\alpha_4x^4+\cdots+\alpha_0,\\
+ Q_5&=x^4+q_3x^3+\cdots+q_0,
+ &Q_1&=x^2+r_1x+r_0,\\
+ B_2&=x^8+b_7x^7+\cdots+b_0,
+ &B_1&=x^7+s_6x^6+\cdots+s_0,\\
+ C_2&=x^8+c_7x^7+\cdots+c_0,
+ &C_1&=x^7+t_6x^6+\cdots+t_0.
+\end{align*}
+Set $p=A_3^3A_1$ and $q=Q_5^5Q_1$, monic of degrees $23$ and $22$.  The identities
+\[
+ p-q=B_2^2B_1,
+ \qquad
+ p-u q=C_2^2C_1
+\]
+give $46$ coefficient equations in $46$ normalized coefficient variables.
+
+\begin{lemma}[Intrinsic marks at the $3A$ and $5A$ points]\label[lemma]{lem:marks}
+Let $X\to\Pone_K$ be a degree-$23$ cover with geometric monodromy $M_{23}$ over a field $K$ of characteristic zero, and let $b\in\Pone(K)$ be a branch point of class $3A$, respectively $5A$.  Over $b$ one point of index $3$, respectively $5$, is distinguished, and it is $K$-rational.  The unramified points over $b$ form an \'etale $K$-algebra of degree $5$, respectively $3$, isomorphic to the algebra of the other ramified points, with discriminant in $-3K^{\times2}$, respectively $5K^{\times2}$.  Over $K=\mathbb R$, three unramified and four ramified points over a $3A$ point are real, and all seven points over a $5A$ point are real.
+\end{lemma}
+
+\begin{proof}
+Label the sheets at a tangential base point at $b$ and let $y$ generate inertia.  The arithmetic monodromy lies in $N_{S_{23}}(M_{23})=M_{23}$, so $\sigma\in G_K$ acts by some $n_\sigma\in N=N_{M_{23}}(\langle y\rangle)$ with $n_\sigma^{-1}yn_\sigma=y^{\chi(\sigma)}$, $\chi$ the cyclotomic character, by the branch-cycle lemma \cite{Fried}; the points over $b$ are the $\langle y\rangle$-orbits.  The group $N$ has order $360$, respectively $60$, and orbits of sizes $1,5$, respectively $1,3$, on the nontrivial cycles of $y$; the stabilizer of each fixed letter fixes exactly one cycle outside the singleton orbit, an $N$-equivariant bijection.  For $n\in N$ with $n^{-1}yn=y^k$ the sign of $n$ on the fixed letters is the Legendre symbol of $k$ modulo $3$, respectively $5$, and this symbol of $\chi$ is the character of $K(\sqrt{-3})$, respectively $K(\sqrt5)$.  Complex conjugation acts by an involution of $N$ inverting $y$, and every such involution fixes three fixed letters and four nontrivial cycles.  The certificate checks each element of $N$; on the exact cover of \cref{prop:order15-boundary} the quartic of quintuple points over $0$ factors as $1+3$ over its field of definition, and the cubic of simple points has discriminant in five times a square there and is isomorphic to the other factor.
+\end{proof}
+
+\begin{proposition}[Meaning of the four-branch equations]\label[proposition]{prop:coeff4}
+On the locus where all factors are square-free, pairwise coprime, and of the displayed degrees, every solution defines a degree-$23$ rational map $p/q$ with local cycle partitions $3^6 1^5$, $2^8 1^7$, $5^4 1^3$, and $2^8 1^7$ at $(0,1,\infty,u)$ and an unramified pole at $x=\infty$.  Conversely, every cover in the selected Hurwitz component has exactly three normalized models, one for each unramified point over $\infty$.  Hence, the $M_{23}$ locus of the coefficient scheme is finite \'etale of degree $3\cdot980=2940$ over $\Pone_\lambda\setminus\{0,1,\infty\}$.
+\end{proposition}
+
+\begin{proof}
+The exponents $3,2,5,2$ encode the ramification multiplicities in the four fibers; the residual factors encode the unramified points, and nonvanishing resultants make the map nondegenerate.  Conversely, move an unramified point over $\infty$ to $x=\infty$.  An affine change $x\mapsto ax+b$ multiplies the leading-coefficient ratio of $(p,q)$ by $a$ and shifts the $x^5$-coefficient of $A_3$ by $6b/a$, so the normalization forces $a=1$ and $b=0$.  Since $C_{S_{23}}(M_{23})=1$, the covers have no automorphisms, and \cref{thm:orbit} gives $980$ covers over each $\lambda$. For the scheme statement, marking one of three simple poles is finite \'etale over the smooth Hurwitz locus. In families this marked section locally trivializes the genus-zero source as an affine chart with its point at infinity. Scaling the leading ratio to one and centering the triple-root factor give unique coordinates, compatible on overlaps. The disjoint ramification and residual divisors give unique monic factors, also over infinitesimal bases by coprime factor lifting. This construction inverts the coefficient map in families. Thus the degree counts the marked locus without assuming it connected.
+\end{proof}
+
+\begin{remark}
+The certificates expand all $46$ equations exactly, verify that the affine stabilizer of the normalization is trivial, and check the degrees and leading coefficients in the Wronskian identity $p'q-pq'=A_3^2B_2C_2Q_5^4$. At each finite point of multiplicity $e$ the Wronskian vanishes to order $e-1$, including at poles. These orders sum to $44$, the full degree, and the leading coefficient is $23-22=1$.
+\end{remark}
+
+\begin{corollary}[Canonical model]\label[corollary]{cor:canonical}
+A cover in the component over a field $K\supseteq\Q$, with branch values $(0,1,\infty,u)$, has exactly one model $p/q$ over $K$ with $p$ monic of degree $23$, $\deg q=18$, the distinguished triple point over $0$ at $x=0$, the distinguished quintuple point over $\infty$ at $x=\infty$, and the scale fixed below.  For rational interior $a$, $G_{\Q}$ permutes the $980$ canonical models over $u=1-a$ as it permutes the fiber of $C$.  Hence $A_a$ is the algebra of their coefficient vectors, and $A_a\cong\Q[T]/(F_a)$ with $F_a=\prod(T-c)$ of degree $980$ for any coefficient $c$ that separates them.
+\end{corollary}
+
+\begin{proof}
+By \cref{lem:marks} the two distinguished points are $K$-rational, so a M\"obius change over $K$ moves them to $0$ and $\infty$.  The remaining changes $x\mapsto\alpha x$ divide the coefficient of $x^i$ in $p$ and $q$ by $\alpha^{23-i}$.  If every nonzero coefficient had $d\mid23-i$ with $d>1$, then $x\mapsto\zeta_dx$ would be an automorphism of the cover, contrary to $C_{S_{23}}(M_{23})=1$.  So the extended Euclidean algorithm, applied to these weights in a fixed order, gives a Laurent monomial $v$ in the coefficients with $v\mapsto v/\alpha$, and $x=vz$ gives the unique model with $v=1$.  The construction commutes with field automorphisms, so the coefficient map on the fiber is injective and $G_{\Q}$-equivariant.
+
+To make the convention explicit, list the nonzero coefficients of $p$ in descending degree below $23$, then those of $q$ in descending degree. For each successive gcd computation use the least nonnegative first B\'ezout coefficient modulo the second weight divided by the gcd. This gives a rule on each support stratum. A single separating coordinate need not exist, but a rational linear combination separates the geometric vectors: exclude the finitely many proper subspaces cut out by pairwise equalities. Polynomial interpolation over $\overline{\Q}$ then gives the whole fiber algebra by descent.
+\end{proof}
+
+\subsection{Interior fiber algebra and the \texorpdfstring{degree-$27$}{degree-27} target}
+Let $a\in\Pone_\lambda\setminus\{0,1,\infty\}$ be rational and let $A_a$ be the finite \'etale $\Q$-algebra of the degree-$980$ ordered fiber above $a$.
+
+\begin{theorem}[Interior fiber criterion and target normal form]\label{thm:b27-target}
+For a rational interior parameter $a$, the degree-$980$ fiber contains a $\Q$-rational point exactly when its finite \'etale algebra $A_a$ has a direct $\Q$-factor, equivalently a primitive central idempotent of multiplication rank and trace one.  The test algebra
+\[
+ B_{27}=\Q[Z]/(Z^{27}-Z)\simeq\Q^3\times\Q(\zeta_{13})^2
+\]
+has rank $27$, multiplication by $Z$ has characteristic polynomial $T^{27}-T$, and it has three rational rank-one trace-one projectors; the zero-factor projector is $e_0=1-Z^{26}$.  A map $B_{27}\to A_a$ carrying $e_0$ to such a projector, or a surjection $A_a\twoheadrightarrow B_{27}$ followed by $Z\mapsto0$, supplies an interior rational point.  The cover $C\to\Pone_\lambda$ has geometric monodromy $A_{980}$ and arithmetic monodromy $S_{980}$; for real interior $a$, writing $A_{a,\mathbb R}$ for the real fiber, $A_{a,\mathbb R}\simeq\mathbb R^{26}\times\mathbb C^{477}$ when $a<1$ and $\mathbb R^{30}\times\mathbb C^{475}$ when $a>1$.  Hence, for $a$ outside a thin subset of $\Q$, $A_a$ is a field whose normal closure has Galois group $S_{980}$; since $C$ has genus $119$, $C(\Q)$ is finite.  The parameters admitting the indicated map from $B_{27}$ are precisely the images of rational interior points, hence finite in number. The surjection onto $B_{27}$ is a stronger sufficient condition.  Each point $x$ of $C$ over an interior rational $a$, with residue field $K$, gives a degree-$23$ cover of $\Pone_K$, with its canonical model over $K$, whose Galois closure is a regular $M_{23}$-extension of $K(t)$.  The canonical coefficients of the cover over the generic point of $C$ lie in $\Q(C)$, and each of them outside $\Q(\lambda)$ generates $\Q(C)$ over $\Q(\lambda)$.
+\end{theorem}
+
+\begin{proof}
+Finite \'etale $\Q$-algebras split as products of number fields.  The rational factor and trace-one projector criteria are therefore equivalent.  The Chinese remainder factorization of $Z^{27}-Z$ gives the displayed decomposition, and $1-Z^{26}$ is the projector to the root $Z=0$.  Conversely, given such an idempotent $e$, the assignment $Z\mapsto 1-e$ defines a unital map with $e_0\mapsto e$. A surjection in the other direction requires three rational factors and two copies of $\Q(\zeta_{13})$, by the product decomposition. The point-push operators are even and transitive on the $980$ sheets; the minimal block through any two sheets is the whole set, so they are primitive.  A power of the product that applies the $\lambda=0$ operator twice and then the $\lambda=1$ operator is a $17$-cycle, and $17\le980-3$, so Jordan's theorem \cite[Thm.~1.1]{JonesCycle} gives $A_{980}$; complex conjugation is odd, giving $S_{980}$.  The real factor counts are the fixed sheets of complex conjugation on the three real intervals.  Hilbert irreducibility \cite{Serre} gives the generic Galois group, and Faltings' theorem \cite{Faltings} with $g(C)=119$ gives finiteness.  Since $C_{S_{23}}(M_{23})=1$, the covers have no automorphisms, so the fiber over $a$ represents them; the canonical model of \cref{cor:canonical} is unique, hence fixed by $G_K$, so the cover attached to $x$ is defined over $K$ \cite{FriedVolklein}; its arithmetic monodromy lies in $N_{S_{23}}(M_{23})=M_{23}$ and contains the geometric group $M_{23}$.  The same argument at the generic point puts its canonical coefficients in $\Q(C)$.  They separate the $980$ geometric conjugates, on which $G_{\Q(\lambda)}$ is transitive, so one of them lies outside $\Q(\lambda)$; since $S_{980}$ acts primitively, $\Q(C)/\Q(\lambda)$ has no proper intermediate field, and each such coefficient generates it.  \Cref{thm:local-fiber,thm:harmonic} decide the criterion at explicit interior fibers.
+\end{proof}
+
+\begin{proposition}[Exact boundary cover at the order-fifteen collision]\label[proposition]{prop:order15-boundary}
+Let $K=\Q(\theta)$ with
+\[
+ \theta^{10}-\theta^{9}+4\theta^{8}+14\theta^{7}+4\theta^{6}-4\theta^{5}+112\theta^{4}-88\theta^{3}+352\theta^{2}-288\theta+384=0,
+\]
+a totally imaginary field of degree $10$.  There are monic $P,Q\in K[x]$ of degrees $4$ and $3$ and $t_0\in K$ with
+\[
+ P^5Q-t_0\,x^5(x-1)^3=S^2T,
+\]
+where $S$ is monic of degree $8$, $T$ has degree $7$, and $P,Q,S,T,x,x-1$ are square-free and pairwise coprime.  The map $t=P^5Q/(x^5(x-1)^3)$ is a degree-$23$ cover with regular $M_{23}$ Galois closure of $\Pone_K$ with branch cycles of type $5A$, $2A$ and $15\cdot5\cdot3$ over $0$, $t_0$ and $\infty$.  Its ten conjugates are the ten Nielsen classes of generating triples of classes $(2A,5A,15A)$ and $(2A,5A,15B)$, and they are the central pieces of the degenerate four-branch covers at the $50$ ordered states where the moving $2A$ point meets the $3A$ point with node of order $15$.  At the two simple roots $\theta=8,16$ modulo $17$, the reductions $(P,Q,t_0)$ are respectively $(x^4+10x^3+7x^2+6x+12,x^3+7x+5,5)$ and $(x^4+10x^3+6x^2+9x+10,x^3+14x^2+12x+4,7)$; the second is the degenerate cover of K\"onig \cite[\S5.3]{Koenig}, in the same coordinate $x$.
+\end{proposition}
+
+\begin{proof}[Computer-assisted proof]
+The verifier factors the field polynomial over $\Q$, counts its real roots, and checks the identity over $K$. The two roots modulo $17$ are simple, so Hensel lifting gives the stated degree-one places. At both stated primes the product $x(x-1)PQST$ remains square-free of degree $24$. The three fibers contribute $16+8+20=44$ to the ramification, exhausting it.
+
+Both loops are certified from a common ordered starting fiber. For $F_t=N-tD$, a center $c$ and a fixed approximate inverse $Y$ of $F'_t(c)$, bound $|YF_t(c)|$ by $b$ at both endpoints and $|1-YF'_t(x)|$ by $q$ on a disc of radius $\rho$ throughout the segment. Affine dependence gives the first bound throughout by convexity. For the second, sum absolute Taylor terms around $c$, accounting also for the maximum distance of the endpoints from the chosen parameter midpoint. The strict inequality $b+q\rho<\rho$ proves contraction into the disc. The discs are pairwise disjoint, and each refined endpoint disc lies strictly inside its segment disc. There are as many discs as roots. Thus successive steps identify the same root, and overlap with a unique initial disc fixes its return. The resulting pair is compared, up to simultaneous conjugacy, with a second calculation.
+
+The second calculation, used here and in \cref{thm:width-eleven-boundary}, is independent of the first.  Normalize the two finite critical values to $0,1$ and write the map as $N/D$ with $\deg N=n>\deg D$. From $1/2$ follow the two positive diamond loops of radius $1/2$ about $0,1$. At each vertex $w$ put $F_w=N-wD$. Each candidate $c$ lies with a root in a box of radius $(n+1)|F_w(c)/F'_w(c)|+10^{-50}$ by the logarithmic derivative identity. The $n$ boxes are disjoint. For a step of length $d<R/2$, where $R$ bounds the distance to $\{0,1\}$ from below, the inverse through $x$ is finite and univalent on the open disc of radius $R$. Its displacement is at most
+\[
+ d\,|D(x)/F'_w(x)|/(1-d/R)^2
+\]
+by the growth theorem \cite{Duren}. The step is bisected until ball arithmetic leaves precisely one possible successor per box and the assignment is bijective.
+
+In the first embedded group, fix the order-five element and conjugate a seed involution by the seed generators until closure. Of the $3795$ candidates retain the $150$ giving product order $15$ and group order $10200960$. The centralizer of the order-five element has order $15$ in $M_{23}$ and acts freely on generating completions. To identify the group without relying on its order, compare the ten distinct embedded pairs with the central pairs from the known $M_{23}$ orbit using breadth-first relabeling from every possible initial letter. Equality of the two key sets places every embedded group inside a conjugate of $M_{23}$, hence gives equality by order. The count $150/15=10$ now proves exhaustion. Inversion interchanges $15A,15B$ and induces a bijection of the two lists by inverting both entries, so each has five. The central pairs used here are the surviving $5A,2A$ entries after bringing the colliding labels together in the $50$ states. Self-normalization in $S_{23}$ now implies regularity of the closure.
+\end{proof}
+
+\begin{lemma}[Galois action at a boundary point]\label[lemma]{lem:regluing}
+Let $k\subset\overline{\Q}$ and fix a stable pointed target over $k$ consisting of a central component and bubbles, each meeting the center in one split node. Work over this fixed target, keeping its labels. Let $x$ be a geometric point of the normalized admissible-cover space in characteristic zero. Suppose the covers of the normalized components, including their marked values and nodes, have models over $k$. They may be disconnected. Use rational tangent vectors at the two branches of each node and identify their geometric sheet sets by the gluing at $x$.
+
+At a node let $n=ab$ for the two bubble cycles. Write $x_\sigma,y_\sigma$ for the actions of $\sigma\in G_k$ on the central and bubble fibers in these labels. They normalize the respective geometric images and
+\[
+ n^{x_\sigma}=n^{y_\sigma}=n^{\chi(\sigma)}.
+\]
+Here $\chi$ is the cyclotomic character. Keeping the central cycles fixed, the conjugate point is represented at each node by
+\[
+ (a,b)\longmapsto(a^z,b^z),\qquad z=y_\sigma^{-1}x_\sigma
+\]
+in the right-action convention of \cref{sec:four}. The class is independent of the auxiliary choices. For an unordered target the formula applies before taking the further quotient by label permutations, with transport of labels if necessary.
+\end{lemma}
+
+\begin{proof}
+\emph{Gluing over the fixed target.}
+Use the balanced twisted normalization \cite[Thm.~3.0.2 and Prop.~4.2.2]{AbramovichCortiVistoli}. In degree $d$ the frame torsor of an \'etale $d$-sheeted cover has structure group $S_d$. At a node of order $r=\ord(n)$ the geometric chart is the quotient of $zw=0$ by $(z,w)\mapsto(\zeta z,\zeta^{-1}w)$ for $\zeta\in\mu_r$. Before quotienting, the chart is the pushout of its two branches along their common origin. Finite \'etale covers on that pushout are exactly covers of the branches with an isomorphism over the origin \cite[Lemma~58.18.1]{StacksPushout}. This equivalence is functorial, so it also identifies actions of $\mu_r$: the isomorphism must intertwine the two actions. The construction descends on overlaps by uniqueness of the glued morphisms. Equivalently, on the residual gerbe $B\mu_r$ the two restrictions are finite $\mu_r$-sets. The two tangent characters are inverse. Thus the gluing is a bijection $\varphi:F_c\to F_b$ satisfying
+\[
+ \varphi\circ n_c\circ\varphi^{-1}=n_b^{-1}
+\]
+for positive local inertia generators on the two branches. This argument uses ordinary function composition until the last change of convention.
+
+\emph{Forgetting the frames.}
+An isomorphism on the normalization acts by the automorphisms of its pieces. A single central automorphism acts at all its incident nodes at once. In addition, the automorphisms of the twisted target over its fixed coarse curve form the product of the node stabilizers \cite[Prop.~7.1.1]{AbramovichCortiVistoli}. Locally one may represent a factor by rotating the first branch alone, since the simultaneous balanced rotation is already identified in the chart. This changes $\varphi$ to $\varphi\circ n_c^j$. These operations exhaust the identifications: after removing the target automorphism, an isomorphism restricts to one on each normalized piece, and compatible restrictions glue by the equivalence above. Only the gluings in the prescribed Hurwitz locus are retained.
+
+\emph{Arithmetic action.}
+At a rational tangent with parameter $u$, the tame local group splits as $\widehat{\mathbb Z}(1)\rtimes G_k$ by fixing compatible roots of $u$ \cite[\S15]{Deligne}, \cite{GrothendieckMurre}. The geometric fundamental group is normal in the arithmetic group of each punctured component. The local relation $\sigma\gamma\sigma^{-1}=\gamma^{\chi(\sigma)}$ for inertia $\gamma$ gives the two asserted power laws, also for the inverse generator. The tangent fiber identifies with the geometric fiber on the root chart by evaluating the chosen root coordinate at the node. The conjugate of the gluing is therefore
+\[
+ \varphi_\sigma=y_\sigma\circ\varphi\circ x_\sigma^{-1}.
+\]
+Transporting a bubble cycle through $\varphi_\sigma$ instead of $\varphi$ conjugates its central representative by $x_\sigma\circ\varphi^{-1}\circ y_\sigma^{-1}\circ\varphi$. In shared labels this is $a^z$ in right-action notation, and likewise for $b$. The common power law gives $n^z=n$. Changing the comparison of models composes it with a piece automorphism. Changing tangent lifts introduces inertia powers. Since conjugation takes a twist of exponent $j$ to one of exponent $\chi(\sigma)j$, the action passes to the stated quotient.
+\end{proof}
+
+\noindent\emph{Scope of the patching references.}
+For a fixed deformation of the pointed target, Wewers \cite[Thm.~3.1.1, Eq.~(46), pp.~263--264]{Wewers99} classifies lifts of a fixed tame admissible cover with fixed special fiber by compatible local root parameters. Seguin \cite[Lemma~5.3, Step~4, and Thm.~5.4]{Seguin} treats patching and fields of definition of components. In that construction the comb is unramified at the nodes. The ramified sheet identification and its arithmetic action above follow directly from the balanced chart.
+
+
+\begin{theorem}[Interior fiber algebras near the boundary]\label{thm:local-fiber}
+The width-one divisors $D_{1,1}$ and $D_{\infty,1}$ are both $\Spec\Q(\sqrt{-15})$, and the width-one divisor over $\lambda=0$ consists of six points with residue field $\Q(i,\sqrt5)$.  Let $p\nmid|M_{23}|$ and $a\in\Q\setminus\{0,1\}$, and suppose that either
+\begin{enumerate}[leftmargin=2.4em]
+\item[\textnormal{(a)}] $v_p(a-1)=k>0$ or $v_p(a)=-k<0$, with $\gcd(k,2310)=1$ and $p$ inert in $\Q(\sqrt{-15})$; or
+\item[\textnormal{(b)}] $v_p(a)=k>0$, with $\gcd(k,30)=1$ and $p\not\equiv1,9\pmod{20}$.
+\end{enumerate}
+Then $A_a\otimes\Q_p$ is the product of the algebras $K\otimes\Q_p$, $K$ the residue field of a width-one cusp over $\lambda=1$, $\infty$ or $0$ respectively, none of which has a factor $\Q_p$, and of local algebras whose ramification indices are the widths of the other cusps there:
+\[
+ \begin{array}{c|ccccccc}
+ \text{width}&2&3&4&5&7&8&11\\\hline
+ \lambda=1,\infty&21&16&41&46&38&12&12\\
+ \lambda=0&136&178&0&30&0&0&0
+ \end{array}
+\]
+Hence $A_a$ has no direct $\Q$-factor and no rank-one trace-one projector, no map $B_{27}\to A_a$ carries $e_0$ to such a projector, and $C$ has no rational point over $a$.  For example, $p=13$ with $a=14$, $1/13$ or $13$ satisfies these conditions.  The rational $a$ meeting neither condition at any prime form a set of density zero for the height: they number $O(H^2/(\log H)^{5/4})$ among the rationals of height at most $H$.
+\end{theorem}
+
+\begin{proof}
+The pieces have rational models. For the generating triples on $A_5$ of orders $(2,3,5)$ and on $A_4$ of orders $(2,3,3)$, the spherical triangle presentations identify any two such generating triples up to a group automorphism. In the degree-five and degree-four actions the automorphisms come from $S_5$ and $S_4$, respectively. These actions have trivial deck group, so uniqueness gives descent over $\Q$ for the labeled three-point base. For $A_5$ the other orbits of degrees $6,10,15$ are the actions on Sylow five-subgroups, unordered pairs of letters and involutions, respectively (the corresponding stabilizers have orders $10,6,4$ and each forms one conjugacy class of subgroups). These constructions are equivariant under $S_5$. The degree-three $A_4$ orbits are cyclic cubic covers with two branch points, modeled by $x^3$. For the Klein group the regular cover is obtained by adjoining $\sqrt z,\sqrt{z-1}$, and the smaller orbits are quotients. Include trivial sheets and repeated copies separately. This supplies models for the disconnected pieces with their ordered markings.
+
+At the two width-one cusps over $\lambda=1$ the moving $2A$ point meets the $3A$ point with a node of order three.  The central piece has monodromy $A_5$ on orbits $1+1+1+5+15$, and the bubble has monodromy $A_4$ on orbits $1+3+3+4+4+4+4$.  The five-sheet part of the central piece is the icosahedral tree
+\[
+ \tfrac{50000}{27}\,w^3\bigl(w^2+\tfrac{w}{4}+\tfrac1{10}\bigr)-1=\tfrac{50000}{27}\bigl(w^2+\tfrac{w}{5}+\tfrac{3}{50}\bigr)^2\bigl(w-\tfrac{3}{20}\bigr),
+\]
+with the node over $0$; its two unramified points over the node are the roots of $w^2+w/4+1/10$, of discriminant $-27/80\in-15\,\Q^{\times2}$.  By \cref{lem:regluing}, $\sigma\in G_{\Q}$ acts on these cusps by re-gluing the bubble along an element of the normalizer of the node inertia in the central piece, combined with an element of the normalizer in the bubble.  The certificate applies every such element: a re-gluing carries one width-one cusp to the other exactly when it exchanges the two roots above, and some re-gluing does so.  Hence $\sigma$ exchanges the two cusps exactly when it moves $\sqrt{-15}=\sqrt{-3}\sqrt5$, that is, when the characters of $\Q(\sqrt{-3})$ and $\Q(\sqrt5)$ in \cref{lem:marks} differ on $\sigma$.  Over $\lambda=\infty$ the moving $2A$ point meets the $5A$ point, again with a node of order three, and the two pieces exchange roles: the colliding pair spans the $A_5$ piece, with the same tree and the node over $0$, and the fixed $2A$ and $3A$ points span the $A_4$ piece.  The certificate rotates the tuples accordingly, applies every re-gluing and finds the same rule, as the involution $\tau$ of \cref{prop:symmetric-fiber}, which exchanges $\lambda=1$ and $\lambda=\infty$, requires.
+
+Over $\lambda=0$ the two $2A$ points meet with a node of order two.  The central piece has monodromy $A_5$ on orbits $1+1+5+6+10$ and the bubble is a Klein four-group.  The certificate applies every re-gluing.  The bubble normalizer adds only the exchange of the two $2A$ labels, which $G_{\Q}$ preserves, and a re-gluing sends a cusp to one of four cusps according as it exchanges the two unramified points over the node on the six-sheet piece, on the ten-sheet piece, both or neither; the twenty-four cusps form six such classes.  The six-sheet piece is the icosahedral quotient of Klein's invariants \cite{Klein}
+\[
+ J=\frac{(-u^2+228u-496)^3}{1728(u+11)^5},\qquad J-1=-\frac{(u^2+4)(u^2+522u-10004)^2}{1728(u+11)^5},
+\]
+with the node over $1$, so its pair is the roots of $u^2+4$, of field $\Q(i)$.  On ten sheets $A_5$ acts on pairs of sheets of the degree-five tree above, so that pair corresponds to the two ramified points of the tree over its involution point, the roots of $w^2+w/5+3/50$, of discriminant $-1/5$.  Each class therefore has residue field $\Q(i,\sqrt{-5})=\Q(i,\sqrt5)$, in which $p$ splits completely exactly when $p\equiv1,9\pmod{20}$.
+
+Work in residue characteristic $p\nmid|M_{23}|$ on the balanced stack of $M_{23}$-torsors, with the marked target stable. This is the smooth model used here \cite[Thm.~3.0.2]{AbramovichCortiVistoli}.  Over the interior, where the branch values stay distinct modulo $p$, it gives the good reduction of \cite{Beckmann}. The underlying admissible-cover equations before normalization may have several branches: over a target parameter $t$ the source parameters satisfy $s_j^{e_j}=t$ \cite[Thm.~3.1.1]{Wewers99}. On a normalized branch take $t=v^r$, with $r$ the node inertia order. In particular, at a cusp of width $e$ over $\lambda=1$, $\infty$ or $0$, the balanced chart gives $\lambda-1=u\,s^e$, $1/\lambda=u\,s^e$ or $\lambda=u\,s^e$, with $u$ a unit \cite[\S\S2.1.2--2.1.3]{AbramovichCortiVistoli}.  The use of $M_{23}$ is essential when $p$ divides $23!$. Over the smooth locus a reduction of structure group to $M_{23}$ is unique up to isomorphism because the image is $M_{23}$ and its normalizer in $S_{23}$ is itself. On the balanced chart finite \'etale torsors lift uniquely across nilpotent thickenings. The twist of order $r$ at a node acts on its root parameter by scalars, and the stabilizer of a sheet has order $r/e$ for an orbit of length $e$. Taking invariants gives the stated coarse exponent $e$ since $r$ is a unit. Thus after strict henselization the cusp sections are separate, and their Frobenius orbits give the unramified residue extensions. Over such an extension a specialization has $v_p(s)=k/e$. Coprimality forces ramification index at least $e$, hence exactly $e$ by the local degree. The table counts geometric cusps before grouping by Frobenius.  At a width-one cusp it is $K\otimes\Q_p$, which has no factor $\Q_p$ under (a) or (b).  The widths are the cycle lengths of the three point-push operators on the $980$ sheets.  Finally, $(-15/13)=-1$, $13\equiv13\pmod{20}$, $13\nmid|M_{23}|$, and $v_{13}$ of $14-1$, $1/13$ and $13$ is $1$, $-1$, $1$.  For the density, a rational $a=n/d$ meeting neither condition has $n$ in the set of integers whose primes of exponent one all lie among the divisors of $|M_{23}|$ and the primes $p\equiv1,9\pmod{20}$; writing such $n$ as a squarefree part times a squarefull part and summing over the squarefull part bounds their number up to $X$ by $O(X/(\log X)^{3/4})$, by the prime number theorem in the two reduced classes modulo $20$ and the multiplicative mean-value bound for the square-free indicator supported on the allowed primes \cite{Wirsing}.  In the same way, by condition \textnormal{(a)} at $\lambda=\infty$, the denominator $d$ lies in the set of integers whose primes of exponent one all lie among the divisors of $|M_{23}|$ and the primes that split in $\Q(\sqrt{-15})$, which have density $1/2$, and the same argument bounds their number up to $X$ by $O(X/(\log X)^{1/2})$.  The two conditions bear on $n$ and $d$ separately, so at most $O(H^2/(\log H)^{5/4})$ rational numbers of height at most $H$ meet neither condition, against an order of $H^2$ in all.
+
+Explicitly, sum the square-free estimate at $X/b$ over squarefull $b\le\sqrt X$. The logarithm is comparable to $\log X$ and $\sum_b b^{-1}$ converges. For larger $b$, the trivial bound contributes $O(X^{3/4})$ by partial summation, since $b=u^2v^3$ with $v$ square-free gives $O(\sqrt Y)$ such integers up to $Y$.
+\end{proof}
+
+\begin{proposition}[The symmetric interior fiber]\label[proposition]{prop:symmetric-fiber}
+Exchanging the two $2A$ points defines an involution $\tau$ of $C$ over $\Q$ covering $\lambda\mapsto\lambda/(\lambda-1)$.  Over the interior fixed point $\lambda=2$ it acts on the $980$ sheets without fixed points.  Hence $A_2$ is a free quadratic \'etale algebra over the degree-$490$ subalgebra $A_2^\tau$, and the rational points of $C$ over $\lambda=2$ come in pairs $x,\tau x$.
+\end{proposition}
+
+\begin{proof}
+The half-twist exchanging the two $2A$ labels preserves the ordered Nielsen class, so $\tau$ exists and is defined over $\Q$.  In the coordinate of \cref{sec:coefficients}, $\lambda=2$ gives $u=-1$, and a fixed sheet is a cover $f$ with $f\circ\sigma=-f$ for an automorphism $\sigma$ of the source.  Then $\sigma^2$ is a deck transformation, hence trivial, and $\sigma$ preserves the fibers over $0$ and $\infty$ with their intrinsic marks.  By \cref{lem:marks} it fixes the two distinguished points and, as an involution of the five unramified points over $0$, one of those.  A M\"obius involution has at most two fixed points, so $\sigma=1$ and $f=-f$, which is impossible.  The certificate computes $\tau$ as the half-turn of the fixed $2A$, $3A$ and moving $2A$ points, for each of eight path choices, and finds cycle type $2^{490}$.
+\end{proof}
+
+\begin{theorem}[The harmonic fibers]\label{thm:harmonic}
+The curve $C$ has no rational point over $\lambda=2$, $-1$ or $1/2$.  Hence $A_2$, $A_{-1}$ and $A_{1/2}$ have no direct $\Q$-factor, and no map $B_{27}\to A_a$ carries $e_0$ to a trace-one projector at these three values.
+\end{theorem}
+
+\begin{proof}[Computer-assisted proof]
+Write $F=z$ in the ordered target coordinate, so the centered coordinate of the harmonic certificate is $F-1=-y$. The change $F\mapsto(F+1)/2$ of target coordinate exchanges the two $2A$ labels and identifies the fibers over $-1$ and $1/2$ over $\Q$, so it suffices to treat $2$ and $-1$.  A rational point is real, so it lies among the $30$ real sheets over $2$, which $\tau$ pairs into $15$ pairs, or the $26$ real sheets over $-1$.
+
+For a cover with triple points $c_1,\dots,c_6$ over the $3A$ value and quintuple points $q_1,\dots,q_4$ over the $5A$ value, choose homogeneous lifts, write $[v,w]=\det(v,w)$ and $d(X)=\prod_{i<j}[x_i,x_j]^2$, and put
+\[
+ J=\frac{\bigl(\prod_{i,j}[c_i,q_j]\bigr)^{15}}{d(C)^6\,d(Q)^{15}}.
+\]
+Every point has the same weight in numerator and denominator, as does the total bracket degree, so $J$ is a $\mathrm{PGL}_2$-invariant of the cover and is rational at a rational point by \cref{cor:canonical}.  For $p$ outside $S=\{2,3,5,7,11,23\}$ the four branch values stay distinct modulo $p$ and $p\nmid|M_{23}|$, so the geometric Galois closure has good reduction after finite extension \cite{Beckmann}, \cite[\S1.1.1]{WewersBad}. Passing to the degree-$23$ quotient preserves smoothness and disjoint marked sections by the tame local power map. In an integral projective frame the primitive lifts therefore have unit brackets and $|J|=\prod_{p\in S}p^{e_p}$.  The certificate writes each cover by its root coordinates: $46$ forms homogenized to degree $23$ in $46$ unknowns, with $J$ adjoined by one form $YM-L$ of degree $270$, and each real sheet is a nonsingular solution.  Deforming every form by a pure power of its own variable and taking the lowest nonzero coefficient of the Macaulay determinant, Canny's generalized characteristic polynomial \cite{Canny}, gives a nonzero integer polynomial vanishing at $J$.  The matrix has size $h=\binom{1329}{46}<10^{88}$, so the polynomial has norm below $h!\,2^{300h}<2^{10^{92}}$, and $|e_p|\le10^{92}$.
+
+For clarity, the three-point source frame leaves $48-3$ finite coordinates and one scalar. Use $Y$ as a coefficient and $X_0$ as homogenizer. At degree $1283>46\cdot22+269$ each monomial is divisible by some $X_i^{d_i}$. Multiply the first eligible deformed form $H_i+uX_i^{d_i}$ by that monomial divided by $X_i^{d_i}$. These rows give leading term $u^h$. The invertible source Jacobian lifts the solution analytically at $u=0$, and $M\ne0$ determines $Y(u)$. Evaluation kills the determinant along this branch. Dividing by the common power of $u$ before specialization gives the required nonzero polynomial. Removing any initial power of $Y$ allows the rational root theorem. The certificate of \cref{sec:repro} records the full row bounds and contraction estimates.
+
+The certificate encloses one solution per real class: an interval Newton contraction at $5000$ bits in ball arithmetic \cite{Johansson} proves an exact nonsingular solution within $10^{-1100}$ of each recorded centre, and path lifting validated by univalent growth bounds \cite{Duren} identifies its Nielsen class.  It encloses $\ell=(\log2,\log3,\log5,\log7,\log11,\log23,\log|J|)$ and takes integers $k_i$ with $|10^{930}\ell_i-k_i|<2$.  An $S$-unit $J$ would give a vector of squared length at most $203\cdot10^{184}$ in the lattice spanned by the rows of $(I_7\mid k)$.  For all $41$ classes, a basis obtained by a unimodular transformation \cite{LLL} has every Gram--Schmidt squared length above $10^{265}$, so the lattice has no such vector.  Here the vector uses coefficients $(e_1,\ldots,e_6,-1)$ with final entry bounded by $2(6\cdot10^{92}+1)$. The verifier checks that the square change of basis has determinant $\pm1$. The last nonzero coefficient of any nonzero integer combination survives projection perpendicular to the preceding rows. The leading Gram determinant ratios, checked independently by integer elimination, therefore suffice without any assumption on reduction quality.  An independent numerical check at the recorded centers recomputes all $41$ vectors by taking the floors of the scaled logarithms. The ball enclosures establish the inequalities used in the proof.
+\end{proof}
+
+\subsection{Five branches}
+Normalize the five branch values to $(0,\infty,1,\lambda,\mu)$.  Write
+\[
+ P=A_0^2L_0,
+ \qquad Q=A_\infty^2L_\infty,
+\]
+\[
+ P-Q=A_1^2L_1,
+ \qquad P-\lambda Q=A_\lambda^2L_\lambda,
+ \qquad P-\mu Q=C^3M,
+\]
+with $\deg A_\bullet=8$, $\deg L_\bullet=7$, $\deg C=6$, and $\deg M=5$.  The three degree-$23$ identities give $72$ coefficient equations.  Before gauge reduction there are $83$ variables; the five factor rescalings, common target rescaling, and three source-coordinate dimensions account for nine gauge dimensions, leaving expected base dimension two.  For a cover over $K$, \cref{lem:marks} gives a $K$-rational distinguished triple point.  In a second chart, moving the $3A$ value to $\infty$, placing that point at $x=\infty$, removing the $x^{22}$-coefficient by translation and scaling as in \cref{cor:canonical} fixes the source gauge and gives one model over $K$.
+
+\begin{proposition}[Meaning of the five-branch equations]\label[proposition]{prop:coeff5}
+On the nondegenerate locus, every solution defines a degree-$23$ cover of source genus zero with four local cycle partitions $2^8 1^7$ and one partition $3^6 1^5$.  Conversely, every normalized $M_{23}$-cover in the selected five-branch component supplies a solution.  As in the four-branch case, the raw equations encode ramification and the Nielsen data select the $M_{23}$ component.
+\end{proposition}
+
+\begin{proof}
+The four square factors and one cube factor encode indices $8,8,8,8,12$, whose sum is $44=2(23-1)$.  The residual factors encode the unramified portions.  The same factorization argument as in \cref{prop:coeff4} proves both directions.
+\end{proof}
+
+\section{The reduced \texorpdfstring{$j$}{j}-line}\label{sec:reduced}
+
+The $980$-sheet ordered cross-ratio cover records one class ordering.  Passing through all twelve orderings and quotienting by the certified free Klein-four action produces the reduced $j$-line cover.
+
+\begin{theorem}[Reduced $j$-line certificate]\label{thm:reduced}
+The full all-orderings orbit has $11{,}760$ states.  The Klein-four quotient has degree $2940$ and one connected component.  Its branch-cycle triple has cycle types
+\[
+ \gamma_0\sim3^{980},
+ \qquad
+ \gamma_1\sim2^{1470},
+\]
+\[
+ \gamma_\infty\sim
+ 2^{14}3^{38}4^{89}5^{30}6^{86}8^{41}10^{46}14^{38}16^{12}22^{12}.
+\]
+The compactification has genus $43$ and $406$ cusps.
+\end{theorem}
+
+\begin{proof}[Computational proof]
+The all-orderings verifier checks the braid relations, twelve orderings, free Klein-four action, transitivity, and the three quotient permutations.  Their indices are $1960,1470,2534$.  Thus,
+\[
+ 2g-2=-2\cdot2940+1960+1470+2534=84.
+\]
+The number of cycles of $\gamma_\infty$ is $406$.
+\end{proof}
+
+\begin{corollary}[Elliptic fiber over $j=1728$]\label[corollary]{cor:1728}
+Every point over $j=1728$ has ramification index two; equivalently, the reduced elliptic fiber is fixed-point-free of type $2^{1470}$.
+\end{corollary}
+
+\section{The five-branch component and the width-five boundary}\label{sec:five}
+
+An explicit product-one generating seed of type $(2A,2A,2A,2A,3A)$ lies in the standard $M_{23}$ copy.  The colored braid action of $q_1,q_2,q_3,q_4^2$ closes its component exactly.
+
+\begin{theorem}[Five-branch colored component]\label{thm:fivecomponent}
+The colored braid component has $21{,}456$ states.  Each of $q_1,q_2,q_3$ has cycle type
+\[
+ 1^{24}2^{292}3^{796}4^{1248}5^{980}6^{1428},
+\]
+while $q_4^2$ has cycle type
+\[
+ 1^{18}2^{468}3^{582}4^{984}5^{900}7^{840}8^{192}11^{264}.
+\]
+\end{theorem}
+
+\begin{proof}[Computational proof]
+The verifier reconstructs the component from the explicit seed, checks product one, source genus zero, generation of $M_{23}$, operator bijectivity, and every displayed cycle histogram. The clutching verifier also tracks the four labels, updating their permutation by the corresponding adjacent transposition for $q_1,q_2,q_3$ and leaving it unchanged for $q_4^2$. It reaches all $24$ permutations above each of the $21{,}456$ states. In particular every state is reachable with the identity permutation, proving pure transitivity.
+\end{proof}
+
+\begin{theorem}[Full equal-$2A$ width-five boundary]\label{thm:clutch}
+Let $D_{ij}\subset\overline{\widetilde{\mathcal H}}_5$, $1\le i<j\le4$, be the six collision divisors for the four equal $2A$ branch points.  Every width-five stratum $D_{ij}^{(5)}$ has $980$ cycles, clutching maps these cycles bijectively onto $\operatorname{Ni}^{\mathrm{in}}(M_{23};2A,2A,3A,5A)$, and the normalized stratum is the complete ordered genus-$119$, degree-$980$ four-branch curve $C^{\mathrm{ord}}/\Q$.  Hence, $\mathcal B_{\mathrm{full}}=\bigcup_{i<j}D_{ij}^{(5)}$ is the full equal-$2A$ width-five boundary subcover.
+\end{theorem}
+
+\begin{proof}[Computational and geometric proof]
+For $D_{12},D_{23},D_{34}$ the local operators are $q_1^2,q_2^2,q_3^2$ in the ordered base. Squaring each displayed half twist leaves its five-cycles intact as sets and creates no others, since there are no ten-cycles.  The verifier gives $980$ width-five cycles and $980$ distinct clutched transitive inner classes for each operator.  By \cref{thm:orbit}, the complete four-branch Nielsen class has $980$ elements, so these three clutching maps are bijections.
+
+The selected component descends to $\Q$, as follows. Fix a fused $5A$ element $r$. Its centralizer has order $15$, hence is cyclic. Rationality of $5A$ gives a normalizer element acting by squaring on $\langle r\rangle$. Its square acts trivially on the order-three subgroup of the centralizer and inverts $r$. Every inverter differs from this square by a centralizer element. Given one inverting involution $h$ from the certified fusion, the inverting involutions are therefore precisely $r^i h$ for $0\le i<5$: an extra order-three factor would have nontrivial square. The five ordered splittings $(r^i h,r^i h r)$ form one orbit under conjugation by $r$, the full node twist up to orientation. Thus each generating fused class has just one such ordered boundary cycle even in the full Nielsen space. The property of having a generating core and node of order five is Galois invariant. Its unique lifts lie in the computed component, so every conjugate component coincides with it. The ordered component and this boundary descend to $\Q$.
+
+The four labels carry the same rational class $2A$, and the colored braid action induces the full $S_4$ permutation action on them while preserving the connected component of \cref{thm:fivecomponent}.  Every pair $\{i,j\}$ is therefore the image of $\{1,2\}$ under a colored braid.  Local monodromy is transported by conjugation and clutching is braid-equivariant, giving the same $980$-cycle bijection for all six pairs.  Admissible-cover clutching gives a finite morphism over $\Q$ from each normalized width-five stratum to $C^{\mathrm{ord}}$ \cite{Wewers}; the $980$-cycle bijection makes it birational, and Zariski's main theorem for the smooth target gives the stated isomorphism.
+\end{proof}
+
+\section{The degree-five cyclic quotient and fixed/dual fiber}\label{sec:beta5}
+
+The cyclic degree-five carrier associated with the five-pair fusion has abstract branch cycles
+\[
+ \sigma_0=1,
+ \qquad
+ \sigma_1=(1\,2\,3\,4\,5),
+ \qquad
+ \sigma_\infty=\sigma_1^{-1}.
+\]
+
+\begin{proposition}[Abstract five-pair cover]\label[proposition]{prop:beta5}
+The branch cycles above are transitive, have product one, and have total index eight.  Their normalized cover is
+\[
+ \overline L\cong\Pone_{\Q},
+ \qquad
+ \boxed{\beta_5(t)=1-(1-t)^5}.
+\]
+The fiber $\beta_5^{-1}(0)$ is a $\Q$-rational effective zero-cycle of degree five.
+\end{proposition}
+
+\begin{proof}
+Riemann--Hurwitz gives $2g-2=-10+8=-2$.  The displayed polynomial has one totally ramified point over $1$, one over $\infty$, and five unramified points over $0$.
+\end{proof}
+
+\begin{proposition}[Finite cyclic carrier of the pair fusion]\label[proposition]{prop:beta5-finite-carrier}
+Let $P=(P_1,\ldots,P_5)$ be the fused five-branch tuple of \cref{thm:ten-involution} and set
+\[
+ \delta=q_1q_2q_3q_4.
+\]
+Modulo simultaneous conjugation, the five classes
+\[
+ [P],\ [\delta P],\ [\delta^2P],\ [\delta^3P],\ [\delta^4P]
+\]
+are distinct and $[\delta^5P]=[P]$.  Hence, $\delta$ acts as a $5$-cycle on this finite carrier.  The associated abstract degree-five branch-cycle triple has passport $1^5,5,5$ and therefore the normalized model $\beta_5$ of \cref{prop:beta5}.  This identifies the $\beta_5$ passport with the pair-fusion carrier at the Nielsen level.  The corresponding global admissible-cover geometry is the pair-marked clutching construction of \cref{thm:global-pair-stabilization}.
+\end{proposition}
+
+\begin{proof}[Exact computational proof]
+The certificate reconstructs $P$ from the branch-cycle-equivariant ten-involution refinement, applies $q_1q_2q_3q_4$ successively, canonicalizes only by simultaneous conjugation, and obtains five distinct inner keys before the initial key returns on the fifth iterate.  The resulting permutation is a $5$-cycle, so the branch-cycle triple $1,\delta,\delta^{-1}$ has passport $1^5,5,5$.
+\end{proof}
+
+\paragraph{Base convention for the mixed boundary.}
+Keep the node distinguished and take the three remaining $2A$ points unordered. Their moduli line is the quotient of the ordered cross-ratio line by the six anharmonic transformations. Write $B^\circ=\Pone_{\Q,j}\setminus\{0,1728,\infty\}$, using $j=256(1-v+v^2)^3/(v^2(1-v)^2)$ for ordered cross-ratio $v$. Below, $D_{45}$ denotes the width-one part of the normalized mixed divisor. It descends by \cref{thm:clutch}, since the width is invariant and the remaining labels have equal class. The width-eleven computation uses the same colored base.
+
+\begin{proposition}[Mixed-boundary monodromy]\label[proposition]{prop:mixed-boundary-monodromy}
+Let $D_{45}$ denote the mixed collision boundary whose normal inertia on the $21{,}456$-state colored component is $q_4^2$.  Its fixed fiber
+\[
+ F_{45}=\operatorname{Fix}(q_4^2)
+\]
+has $18$ states and is one orbit under the boundary monodromy generated by $q_1,q_2$.  On $F_{45}$, the cycle profiles are
+\[
+ \ct(q_1)=2^1 3^2 5^2,
+ \qquad
+ \ct(q_2)=2^1 3^2 5^2,
+ \qquad
+ \ct((q_1q_2)^{-1})=3^6.
+\]
+The normalized cover over the colored $j$-line has degree $18$ and genus zero. Its ordered pullback has genus one. The centralizer of the colored action has order two and its nonidentity element acts freely.
+
+Let $R_{10}\subset F_{45}$ be the ten-state subset consisting of the $q_4^2$-fixed sheets lying on the width-five cycles of $q_1$.  Then
+\[
+ |R_{10}|=10,
+ \qquad
+ q_2(R_{10})\ne R_{10}.
+\]
+The boundary monodromy therefore moves $R_{10}$ through a finite orbit of ten-element subsets.  The canonical set-stabilizer base change associated with this orbit produces the connected degree-$10$ Hurwitz subcover of \cref{thm:canonical-ten-pullback}.  The exact cover $\beta_5$ of \cref{prop:beta5} records the cyclic five-pair quotient on the distinguished fiber.
+\end{proposition}
+
+\begin{proof}[Exact computational proof]
+Write $a=q_1$, $b=q_2$ on the fixed fiber. The residual three-strand braid group acts modulo its full twist $(ab)^3$, trivial here. In the quotient the rotations of three points and of two points about the third are represented by $ab$ and $aba$. These are the stabilizers at the equianharmonic and harmonic configurations. A loop at the cusp exchanges two points by a half twist. Equivalently the braid presentation modulo the center becomes $\langle u,v\mid u^3=v^2=1\rangle$ with $u=ab,v=aba$, and $uv=b^{-1}$. Thus a peripheral triple, up to choices of paths, is $(ab,aba,b)$ in right action. Its types are $3^6,2^9,2\,3^2 5^2$. The indices sum to $12+9+13=34$, giving genus zero. For ordered points the generators are $a^2,b^2$ and the inverse of their product completes the triple. They generate a transitive group of order $46{,}448{,}640$, of index two in the group of order $92{,}897{,}280$ in \cref{thm:canonical-ten-pullback}. All three types are $1^2 3^2 5^2$, giving $2g-2=-36+3\cdot12=0$.
+
+Direct centralizer enumeration gives order $2$ and a unique free involution.  The same verifier constructs $R_{10}$ and its $q_2$-image and checks that the two ten-element sets differ.  The subset-orbit and stabilizer computation in \cref{thm:canonical-ten-pullback} then supplies the canonical finite base change on which $R_{10}$ becomes a connected Hurwitz subcover.
+\end{proof}
+
+\begin{theorem}[Dual two-five marking cell]\label{thm:dual-two-five-ledger}
+Let
+\[
+ \Delta_{10}:=R_{10}.
+\]
+The restriction of $q_1$ to $\Delta_{10}$ has cycle type $5^2$, while $q_4^2$ acts trivially.  Root each $q_1$-cycle at its lexicographically least canonical Nielsen representative and write the two rooted cycles as
+\[
+ \Delta_5^0=(P_{0,0},\ldots,P_{4,0}),
+ \qquad
+ \Delta_5^1=(P_{0,1},\ldots,P_{4,1}),
+\]
+with $q_1P_{n,p}=P_{n+1,p}$, indices modulo $5$.  Among the five phase-compatible free involutions exchanging the two cycles and commuting with $q_1$, this rooting selects the unique involution
+\[
+ \boxed{\kappa_{\mathrm{pair}}(P_{n,p})=P_{n,p+1}.}
+\]
+Consequently,
+\[
+ \boxed{
+ \Delta_{10}\simeq\mathbb Z_5\times\mathbb Z_2,
+ \qquad
+ q_1(n,p)=(n+1,p),
+ \qquad
+ \kappa_{\mathrm{pair}}(n,p)=(n,p+1),
+ }
+\]
+and the projection $(n,p)\mapsto n$ has fiber profile
+\[
+ \boxed{2,2,2,2,2.}
+\]
+On $\Q^{\Delta_{10}}$, the operators
+\[
+ P_+=\frac{I+\kappa_{\mathrm{pair}}}{2},
+ \qquad
+ P_-=\frac{I-\kappa_{\mathrm{pair}}}{2}
+\]
+are orthogonal idempotents of ranks $5$ and $5$.  The multiplier
+\[
+ X(n,p)=(2n,p)
+\]
+has order four, commutes with $\kappa_{\mathrm{pair}}$, and satisfies
+\[
+ Xq_1X^{-1}=q_1^2.
+\]
+Thus, $\langle q_1,\kappa_{\mathrm{pair}},X\rangle$ has order $40$, and its quotient by the central dual involution has order $20$ and is isomorphic to $F_{20}=C_5\rtimes C_4$.
+
+The same ten-state cell has the genus-zero algebraic model
+\[
+ \boxed{
+ \beta_{10}(t)=1-(1-t^2)^5,
+ \qquad
+ \kappa_{\mathrm{pair}}(t)=-t,
+ \qquad
+ v=t^2,
+ \qquad
+ \beta_{10}(t)=\beta_5(v).
+ }
+\]
+For the generic fiber polynomial $\beta_{10}(t)-y$,
+\[
+ \operatorname{Disc}_t(\beta_{10}(t)-y)=10^{10}y(y-1)^8,
+\]
+so the rank-ten algebra is finite \'etale over $\Q[y,1/(y(y-1))]$, and the $\kappa_{\mathrm{pair}}$-invariant algebra has rank five.
+\end{theorem}
+
+\begin{proof}[Exact computational proof]
+The exact colored-orbit reconstruction produces the $21{,}456$ states and the selected cell
+\[
+ \{5619,5707,10252,11406,13499,15797,17032,18695,20064,21190\}
+\]
+in zero-based enumeration.  Restriction of $q_1$ gives two five-cycles.  Canonical rooting gives
+\[
+\begin{aligned}
+ \Delta_5^0&=(21190,11406,17032,15797,20064),\\
+ \Delta_5^1&=(5707,10252,13499,18695,5619),
+\end{aligned}
+\]
+and hence the five canonical dual pairs
+\[
+ (21190,5707),\ (11406,10252),\ (17032,13499),\
+ (15797,18695),\ (20064,5619).
+\]
+Direct permutation arithmetic verifies $\kappa_{\mathrm{pair}}^2=1$, fixed-point-freeness, $q_1\kappa_{\mathrm{pair}}=\kappa_{\mathrm{pair}} q_1$, the $2^5$ projected-key fibers, the two rank-five projectors, the multiplier identity $Xq_1X^{-1}=q_1^2$, and the stated group orders.  Symbolic elimination gives the displayed discriminant and the quotient identity $\beta_{10}(t)=\beta_5(t^2)$.
+\end{proof}
+
+\begin{theorem}[Native return on the ten-state cell]\label{thm:ten-state-native-return}
+Let $c$ be inverse reversal on the five-branch component and, in the recorded right-action convention, set
+\[
+ d=q_1q_2q_1q_3q_2,
+ \qquad
+ \boxed{\kappa_{\mathrm{ret}}(x)=d(c(x)).}
+\]
+Then $\kappa_{\mathrm{ret}}$ preserves $\Delta_{10}$, is a fixed-point-free involution, and in the rooted coordinates of \cref{thm:dual-two-five-ledger} acts by
+\[
+ \boxed{\kappa_{\mathrm{ret}}(n,p)=(1-n,p+1).}
+\]
+Moreover,
+\[
+ \boxed{\kappa_{\mathrm{ret}}q_1\kappa_{\mathrm{ret}}=q_1^{-1}},
+\]
+so
+\[
+ \boxed{\langle q_1,\kappa_{\mathrm{ret}}\rangle\cong D_{10}.}
+\]
+The phase pairing and native return commute,
+\[
+ \kappa_{\mathrm{pair}}\kappa_{\mathrm{ret}}
+ =\kappa_{\mathrm{ret}}\kappa_{\mathrm{pair}},
+\]
+and $\langle q_1,\kappa_{\mathrm{pair}},\kappa_{\mathrm{ret}}\rangle$ has order $20$.
+\end{theorem}
+
+\begin{proof}[Exact computational proof]
+The completion certificate reconstructs the same $21{,}456$-state component and the ten-state cell $\Delta_{10}$.  Applying inverse reversal and then the braid word $d$ gives the five pairs
+\[
+ (5619,17032),\ (5707,11406),\ (10252,21190),\
+ (13499,20064),\ (15797,18695).
+\]
+These pairs preserve $\Delta_{10}$ and contain no fixed state.  Relative to the canonical rooted cycles
+\[
+\begin{aligned}
+ \Delta_5^0&=(21190,11406,17032,15797,20064),\\
+ \Delta_5^1&=(5707,10252,13499,18695,5619),
+\end{aligned}
+\]
+the five pairs are exactly $(n,p)\leftrightarrow(1-n,p+1)$.  Direct permutation arithmetic gives the conjugation identity with $q_1$, commutation with $\kappa_{\mathrm{pair}}$, and the group orders $10$ and $20$.
+\end{proof}
+
+\begin{theorem}[Width-eleven mixed-boundary components]\label{thm:width-eleven-boundary}
+Let $\mathcal C_{11}$ be the set of length-$11$ cycles of the mixed inertia $q_4^2$ on the $21{,}456$-state five-branch component.  Then
+\[
+ \boxed{|\mathcal C_{11}|=264.}
+\]
+The induced action of $q_1$ and $q_2$ splits $\mathcal C_{11}$ into four transitive components
+\[
+ \mathcal B_0,\mathcal B_1,\mathcal B_2,\mathcal B_3,
+ \qquad
+ |\mathcal B_i|=66.
+\]
+On each component, define
+\[
+ \gamma_0=q_1q_2,
+ \qquad
+ \gamma_1=q_1q_2q_1,
+ \qquad
+ \gamma_\infty=(\gamma_1\gamma_0)^{-1}
+\]
+in the recorded right-action convention.  Their cycle types are
+\[
+ \boxed{
+ \ct(\gamma_0)=3^{22},\qquad
+ \ct(\gamma_1)=2^{33},\qquad
+ \ct(\gamma_\infty)=3\,4^3 5^3 6^6.
+ }
+\]
+Every normalized degree-$66$ component has genus zero over $\overline{\Q}$.  Two components have node class $11A$ and two have $11B$; the union of the two $11A$ components and the union of the two $11B$ components are defined over $\Q(\sqrt{-11})$ and exchanged by its nontrivial automorphism.  Each component has three width-five corners, and the central piece of the degenerate cover at each is a generating $(2A,11X,5A)$ three-point $M_{23}$-cover; the twelve corners carry twelve pairwise inequivalent such covers.  Each component is defined over a quadratic extension of $\Q(\sqrt{-11})$: the $11A$ components over one and the $11B$ components over the other of the fields $\Q(\sqrt{-11},\sqrt{-11\pm4\sqrt{-11}})$, which complex conjugation exchanges, and the two components of each class are conjugate over $\Q(\sqrt{-11})$.  Thus $G_{\Q}$ permutes the four components as the Galois group of $x^4+22x^2+297$, dihedral of order eight, permutes its roots $\pm\sqrt{-11\pm4\sqrt{-11}}$.  Each component is isomorphic to the projective line over its field of definition, and its degree-$66$ map to the colored base is a rational function over that field.
+
+Let $c$ be inverse reversal and define
+\[
+ \boxed{\kappa_{11}(x)=(q_1q_2q_3)(c(x)).}
+\]
+Then $\kappa_{11}$ is an involution satisfying
+\[
+ \boxed{\kappa_{11}q_4^2\kappa_{11}=(q_4^2)^{-1}.}
+\]
+It fixes no width-$11$ cusp, exchanges the node classes, and pairs the four components as
+\[
+ \boxed{0\leftrightarrow2,\qquad1\leftrightarrow3.}
+\]
+\end{theorem}
+
+\begin{proof}[Computer-assisted proof]
+The completion certificate finds exactly $264$ length-$11$ cycles of $q_4^2$.  The induced $q_1,q_2$ action has orbit sizes $66,66,66,66$.  On every orbit the computed cycle histograms are $3^{22}$, $2^{33}$, and $3\,4^3 5^3 6^6$, with indices $44$, $33$, and $53$.  Riemann--Hurwitz gives
+\[
+ 2g-2=-132+44+33+53=-2,
+ \qquad
+ g=0.
+\]
+The same certificate constructs $\kappa_{11}$, verifies $\kappa_{11}^2=1$ and the inverse-inertia identity, counts zero fixed width-$11$ cusps, and obtains the stated component pairing.  A width-five corner is an orbit of the commuting pair $q_2,q_4^2$ with $q_2$-length five; on it the central triple $(g_1,g_2g_3,g_4g_5)$ is constant, so its three-point cover is attached to the corner and $G_{\Q}$ carries it to the cover attached to the image corner.  The certificate checks that each central triple generates $M_{23}$ with classes $(2A,5A)$ and the node class of its component, and that the twelve triples are pairwise non-conjugate in $S_{23}$.  The node $g_4g_5$ is constant on each component, since $q_1,q_2$ fix $g_4,g_5$ and $q_4^2$ conjugates both by $g_4g_5$; the ATLAS class programs give its class on each component.  The node is the only order-$11$ branch point of the colored base, so for $\sigma\in G_{\Q}$ the branch-cycle lemma carries its class $C$ to $C^{\chi(\sigma)}$ \cite{Fried,FriedVolklein}.  The power map gives $11A^k=11A$ exactly for squares $k$ modulo $11$, and $\Q(\sqrt{-11})$ is the subfield of $\Q(\zeta_{11})$ fixed by the squares, which proves the field statement.
+
+Each component has exactly one width-three corner, so $G_{\Q}$ permutes the four components as it permutes these corners, which lie over one rational point of the colored base.  At a width-three corner the degenerate cover has three pieces: the central piece, with monodromy $\mathrm{PSL}_2(11)$ on orbits $1+11+11$; a bubble at the order-three node with monodromy $S_3$; and a bubble at the order-eleven node with monodromy $\mathrm{PSL}_2(11)$.  Each $11$-sheet part of a $\mathrm{PSL}_2(11)$ piece is one of the two conjugate trees of Klein
+\[
+ \beta=-\tfrac{1}{1728}P_3^3P_1,\qquad P_3^3P_1-Q_2^2Q_1=-1728,\qquad P_1=z^2-3z-2\omega^2,\qquad \omega^2-\omega+3=0,
+\]
+over $\Q(\sqrt{-11})$ \cite{AdrianovVatuzov}, with order two over $\beta=1$, order three over $\beta=0$, and the order-eleven node over $\beta=\infty$.  Certified path lifting of $\beta$ around $0$ and $1$ in ball arithmetic gives the two trees as permutation pairs, mirror images of each other, and the certificate matches each $11$-sheet part with one of them.  These formulas define the $\mathrm{PSL}_2(11)$ pieces over $\Q(\sqrt{-11})$, where they have no automorphisms; their points over the order-eleven node are rational, and the $S_3$ bubble can be treated by its generating transposition pair.  The tangential transport is restricted as follows. Work with the associated $G=M_{23}$ torsor on the twisted target. On a three-point piece with geometric image $H\le G$, applying a field automorphism to the fundamental group preserves the image of its representation before relabeling, since it precomposes by an automorphism. Changing a torsor frame conjugates in $G$. For either order-$660$ piece and $k=\Q(\sqrt{-11})$, the order-$11$ generator goes to a square power up to conjugacy in $H$. The verifier checks that $N_H(C_{11})$ has order $55$ and $C_H(C_{11})$ order $11$, so this power is conjugate in $H$ to the original generator.
+
+For precision, the order-$660$ image is unchanged as a marked representation up to inner conjugacy over $k$. Indeed each of its two degree-$11$ orbits is fixed as a dessin over $k$ by the explicit formulas. A relabeling on one such faithful orbit gives an automorphism of $H$ preserving the degree-$11$ action. It is inner: after conjugating in $H$ to fix the order-$11$ generator, its realizing permutation centralizes an $11$-cycle in $S_{11}$ and therefore is a power of that cycle. Thus both tangential comparisons may use elements of their respective images. At the order-$11$ node their relative element centralizes inertia in $G$. The verifier finds $|C_G(C_{11})|=11$, so it disappears modulo the node twist. On the $S_3$ piece the ordered generating transposition pairs are conjugate in $S_3$, and two choices with the same inertia power differ by a power of the order-three generator. This too is a node twist.
+
+Consequently, by \cref{lem:regluing} with $k=\Q(\sqrt{-11})$, $\sigma\in G_k$ acts on a corner only by re-gluing the $S_3$ bubble along an element $\delta_\sigma$ of the normalizer of the order-three inertia in the central piece.  The two order-two markings on that bubble may first be ordered over $k$ using the standard three-pointed target. Forgetting this order acts by the half twist, already included in the corner orbit. The certificate tests all twelve central choices, all three compatible $S_3$ comparisons for each, and all eleven relative rotations at the other node. The $396$ tests per corner yield $99$ for each pair of exchange bits. In every case $\delta$ carries the corner to the corner of the other component of its class exactly when it exchanges the two unramified points over $\beta=0$ on a fixed $11$-sheet part, and the part so fixed is the same tree for both components of a class and the conjugate tree for the other class.  These two points are the roots of $P_1$, whose discriminant $8\omega-15=-11\pm4\sqrt{-11}$ has norm $297$, a non-square; so $\sigma$ exchanges them exactly when $\sigma$ moves $\sqrt{-11\pm4\sqrt{-11}}$.  Put $s=\sqrt{-11}$ and $d_\pm=-11\pm4s$. Neither $d_\pm$ is a square in $k$ since its norm is $297$. Their product $297$ is also nonsquare in $k$: a square $(u+vs)^2$ with $u,v\in\Q$ can be positive rational only if $v=0$. Thus the two square classes are independent. The splitting field of $(X^2-d_+)(X^2-d_-)=X^4+22X^2+297$ has degree four over $k$ and eight over $\Q$. Its faithful action preserves the partition into opposite pairs, whose full stabilizer is dihedral of order eight. The component stabilizer fixes $k$ by the node class and then fixes the corresponding square root by the exchange test. Hence the two transitive four-element actions have conjugate point stabilizers and are isomorphic.  The three branch points of the colored base carry the distinct cycle types of $\gamma_0,\gamma_1,\gamma_\infty$, so they are rational, and the unique width-three cusp of a component is a rational point of it over its field of definition; a curve of genus zero with a rational point is a projective line.
+\end{proof}
+
+\begin{theorem}[Canonical ten-sheet pullback over the mixed boundary]
+\label{thm:canonical-ten-pullback}
+Let $B^\circ$ be the open colored $j$-line of \cref{prop:mixed-boundary-monodromy} and let
+\[
+ \rho:\pi_1(B^\circ_{\overline{\Q}})\longrightarrow S(F_{45})
+\]
+be the geometric monodromy representation of the degree-$18$ boundary cover.  Write
+\[
+ G=\langle a,b\rangle,
+ \qquad a=q_1|_{F_{45}},\quad b=q_2|_{F_{45}},
+\]
+and let $\Delta_{10}=R_{10}$.  Then
+\[
+ |G|=92{,}897{,}280,
+ \qquad
+ Z(G)=\langle\kappa_{18}\rangle\cong C_2,
+\]
+where $\kappa_{18}$ is the unique nontrivial deck transformation of the degree-$18$ boundary cover and acts freely on $F_{45}$.
+
+The $G$-orbit of $\Delta_{10}$ in the set of ten-element subsets of $F_{45}$ has cardinality $126$.  Hence,
+\[
+ H:=\operatorname{Stab}_G(\Delta_{10})
+\]
+has order $737{,}280$.  The induced action of $H$ on $\Delta_{10}$ is transitive of order $3840$.  The involution $\kappa_{18}$ preserves $\Delta_{10}$ and its restriction is exactly the involution $\kappa_{\mathrm{pair}}$ of \cref{thm:dual-two-five-ledger}.  On the five $\kappa_{\mathrm{pair}}$-pairs, the induced $H$-action has order $120$ and equals $S_5$.
+
+Let
+\[
+ B_H^\circ\longrightarrow B^\circ
+\]
+be the connected finite \'etale cover corresponding to $\rho^{-1}(H)$.  The pullback of the degree-$18$ boundary Hurwitz cover to $B_H^\circ$ contains a connected degree-$10$ subcover
+\[
+ L_{10,H}^\circ\longrightarrow B_H^\circ
+\]
+with fiber $\Delta_{10}$.  The involution $\kappa_{\mathrm{pair}}$ is a deck involution of this subcover, and
+\[
+ Q_H^\circ:=L_{10,H}^\circ/\langle\kappa_{\mathrm{pair}}\rangle
+ \longrightarrow B_H^\circ
+\]
+is a connected degree-$5$ cover.
+
+After compactification, the three curves have
+\[
+ \boxed{
+ g(\overline B_H)=4,
+ \qquad
+ g(\overline L_{10,H})=59,
+ \qquad
+ g(\overline Q_H)=27.
+ }
+\]
+As covers of the original compactified mixed-boundary base $\mathbb P^1$, their degrees are $126$, $1260$, and $630$.  The involution $\kappa_{\mathrm{pair}}$ acts freely on $L_{10,H}^\circ$; the compactified quotient map $p_H:\overline L_{10,H}\to\overline Q_H$ has total ramification $12$.
+\end{theorem}
+
+\begin{proof}[Exact finite-monodromy and covering-space proof]
+The mixed-boundary certificate gives the restricted permutations $a,b$ on $18$ sheets.  Schreier--Sims computation gives $|\langle a,b\rangle|=92{,}897{,}280$.  Its permutation centralizer has order two; the nonidentity element lies in the monodromy group, commutes with $a$ and $b$, and acts freely.  The pullback certificate enumerates the orbit of $\Delta_{10}$ under $G$ and obtains $126$ subsets.  Orbit--stabilizer gives $|H|=737{,}280$.  Schreier generators for $H$ induce a transitive group of order $3840$ on $\Delta_{10}$ and a transitive group of order $120$ on the five $\kappa_{\mathrm{pair}}$-pairs.  The restriction of the central deck involution gives the five pairs
+\[
+ (5619,20064),\ (5707,21190),\ (10252,11406),\
+ (13499,17032),\ (15797,18695),
+\]
+which agree exactly with the canonical pairing of \cref{thm:dual-two-five-ledger}.
+
+Finite \'etale covers of $B^\circ_{\overline{\Q}}$ correspond to finite-index subgroups of $\pi_1(B^\circ_{\overline{\Q}})$.  The cover associated with $\rho^{-1}(H)$ makes $\Delta_{10}$ monodromy-invariant, and transitivity of the induced $H$-action makes the resulting degree-$10$ component connected.  Centrality of $\kappa_{\mathrm{pair}}$ gives the degree-$5$ quotient.
+
+For the three actions use the same peripheral triple $(ab,aba,b)$. The actions are on subsets $S$, on incidences $(S,x)$ with $x\in S$, and on incidences $(S,\{x,\kappa_{18}x\})$. The cycle counts give the following passports.
+\[
+\begin{array}{c|ccc|r}
+ &0&1728&\infty&\sum\mathrm{ind}\\ \hline
+ \overline B_H&3^{42}&1^6 2^{60}&1\,5^4 15^7&258\\
+ \overline L_{10,H}&3^{420}&2^{630}&5^{20}10^2 15^{68}30^4&2636\\
+ \overline Q_H&3^{210}&1^6 2^{312}&5^{12}15^{38}&1312
+\end{array}
+\]
+Subtracting twice the respective degrees gives $6,116,52$, hence genera $4,59,27$. For the double cover $p_H$ the ramification degree is $116-2\cdot52=12$. Six fixed sheets at $1728$ downstairs lift to two-cycles. At infinity two cycles of length ten and four of length thirty upstairs have half those lengths downstairs. This accounts for all twelve ramification points.
+
+\end{proof}
+
+\begin{lemma}[Arithmetic stability of the ten-state pullback]\label[lemma]{lem:ten-state-arithmetic-stability}
+The orbit of $\Delta_{10}$, the stabilizer cover $B_H^\circ\to B^\circ$, the connected degree-$10$ component $L_{10,H}^\circ$, the involution $\kappa_{\mathrm{pair}}$, and the quotient $Q_H^\circ$ are defined over $\Q$.  Their normal compactifications and induced finite maps are defined over $\Q$ as well.
+\end{lemma}
+
+\begin{proof}
+Write $X$ for the width-one cover on $B^\circ$. The ordered five-branch component descends by the unique generating fusion orbit in \cref{thm:clutch}. Permuting the three residual labels preserves it by the colored braid action. Taking the mixed divisor, normalizing, selecting width one and passing to the free base locus of the residual $S_3$ quotient therefore gives $X$ over $\Q$. This uses the normal inertia orbit length, which field conjugation preserves, and does not require a rational sheet.
+
+The exact sequence of arithmetic and geometric fundamental groups makes the geometric image normal in the arithmetic image. Thus the arithmetic image normalizes its permutation centralizer, which has order two. Its sole nonidentity element $\kappa_{18}$ is fixed by conjugation and defines a deck involution over $\Q$. The argument uses the full permutation centralizer, which contains every deck transformation.
+
+The quotient $X/\langle\kappa_{18}\rangle$ has nine sheets. Take the finite \'etale scheme of five-element subsets of these nine sheets, then its incidence schemes marking a sheet of the selected subset or a lift of that sheet in $X$. All are defined over $\Q$: \'etale locally they are finite sets with transition permutations induced from $X$. The selected ten-set is the union of five pairs, and its geometric orbit has size $\binom95=126$. It therefore exhausts the entire subset scheme. Transitivity on the two incidence sets identifies them with $Q_H^\circ$ and $L_{10,H}^\circ$. This construction descends the covers and maps without descending a chosen subset or an individual stabilizer. Normalization of the projective base extends each finite cover and the maps between them over $\Q$.
+
+For a stronger finite check, any permutation commuting with $\kappa_{18}$ permutes its nine blocks and may flip each block independently. Conversely these operations generate $C_2^9\rtimes S_9$. The nine individual flips and eight consecutive block exchanges thus suffice to test equivariance under this entire group. The descent certificate of \cref{sec:repro} checks the two projections and the involution on every one of the $1260$ incidences for each generator. It also rejects all $144$ single transpositions between distinct blocks. The arithmetic image lies in this group.
+\end{proof}
+
+\begin{corollary}[Genus after ordering]\label[corollary]{cor:ordered-check}
+In the order $D_{45},B_H,L_{10,H},Q_H$ the compactified ordered pullbacks have genera $1,46,481,241$. The ordered double cover is unramified. The colored width-one curve and its involution quotient are both isomorphic over $\Q$ to $\Pone$.
+\end{corollary}
+\begin{proof}
+The ordered base is the degree-six $S_3$ cover obtained by ordering the three equal points. Its inertia orders at $0,1728,\infty$ are $3,2,2$. For each of the four actions the permutations $a^2,b^2$ act transitively, as checked by the independent incidence enumeration. Thus each normalized pullback is connected. For a point of index $e$ over an inertia order $m$, the degree-six projection onto the colored curve has local index $m/\gcd(m,e)$, by normalizing $x^e=y^m$ after removing units over the geometric completed local ring. The sum of local indices minus one over that point is $6(1-\gcd(m,e)/m)$. All indices over zero are three. The numbers of odd indices over $1728$ and infinity and the resulting ramification degrees are
+\[
+\begin{array}{c|rr|r|r}
+ \text{degree}&1728&\infty&\deg\mathrm{Ram}&2g_{\rm ord}-2\\ \hline
+ 18&0&4&12&0\\
+ 126&6&12&54&90\\
+ 1260&0&88&264&960\\
+ 630&6&50&168&480
+\end{array}
+\]
+The last column uses $6(2g_{\rm col}-2)+\deg\mathrm{Ram}$. Since $960=2\cdot480$, the ordered double cover has zero ramification degree. On the colored width-one curve the sole index-two point over infinity is rational by uniqueness. Its image on the involution quotient is rational as well. The quotient has genus zero by Riemann--Hurwitz, so both curves split over $\Q$.
+\end{proof}
+\begin{theorem}[Comparison morphism]
+\label{thm:comparison-morphism-final}
+Let $\overline D_{45}$ be the normalized compactified mixed-boundary Hurwitz curve, let
+\[
+ \overline R_H:\overline L_{10,H}\longrightarrow\overline D_{45}
+\]
+be the finite morphism induced by the second projection of the canonical set-stabilizer pullback, and let
+\[
+ p_H:\overline L_{10,H}\longrightarrow
+ \overline Q_H:=\overline L_{10,H}/\langle\kappa_{\mathrm{pair}}\rangle
+\]
+be the quotient by the deck involution $\kappa_{\mathrm{pair}}$, which acts fixed-point-freely on $L_{10,H}^\circ$ and has total ramification $12$ on the compactification.  The unique nontrivial central deck involution $\kappa_{18}$ of $\overline D_{45}$ satisfies
+\[
+ \boxed{
+ \overline R_H\circ\kappa_{\mathrm{pair}}
+ =
+ \kappa_{18}\circ\overline R_H.
+ }
+\]
+Consequently, there is a unique finite $\Q$-morphism
+\[
+ \boxed{
+ \mathfrak B_H:\overline Q_H
+ \longrightarrow
+ \overline D_{45}/\langle\kappa_{18}\rangle
+ }
+\]
+such that, for the quotient map
+\[
+ \pi_{45}:\overline D_{45}
+ \longrightarrow
+ \overline D_{45}/\langle\kappa_{18}\rangle,
+\]
+one has
+\[
+ \boxed{
+ \mathfrak B_H\circ p_H
+ =
+ \pi_{45}\circ\overline R_H.
+ }
+\]
+Equivalently, on geometric points,
+\[
+ \boxed{
+ \mathfrak B_H([x]_{\kappa_{\mathrm{pair}}})
+ =
+ [\overline R_H(x)]_{\kappa_{18}}.
+ }
+\]
+The diagram
+\[
+\begin{CD}
+ \overline L_{10,H} @>{\overline R_H}>> \overline D_{45}\\
+ @V{p_H}VV @VV{\pi_{45}}V\\
+ \overline Q_H @>{\mathfrak B_H}>> \overline D_{45}/\langle\kappa_{18}\rangle
+\end{CD}
+\]
+commutes.  On the smooth locus, $\mathfrak B_H$ records the paired ten-state Hurwitz family after the canonical degree-$126$ base change.
+\end{theorem}
+
+\begin{proof}
+By \cref{lem:ten-state-arithmetic-stability}, the source, target, involutions, quotient maps, and compactifications in the statement are defined over $\Q$.  The degree-$10$ component $L_{10,H}^{\circ}$ is a connected component of the pullback of the degree-$18$ mixed-boundary Hurwitz cover.  Projection to that cover gives $R_H^{\circ}$, and normalization followed by compactification gives $\overline R_H$.  The pullback certificate verifies that the central deck involution $\kappa_{18}$ preserves the selected ten-state fiber and restricts there exactly to the canonical pairing $\kappa_{\mathrm{pair}}$.  Centrality makes this identity compatible with monodromy on the connected pullback component, hence
+\[
+ \overline R_H\kappa_{\mathrm{pair}}=\kappa_{18}\overline R_H.
+\]
+Applying $\pi_{45}$ gives
+\[
+ \pi_{45}\overline R_H\kappa_{\mathrm{pair}}
+ =\pi_{45}\kappa_{18}\overline R_H
+ =\pi_{45}\overline R_H.
+\]
+Thus, $\pi_{45}\overline R_H$ is constant on the $\kappa_{\mathrm{pair}}$-orbits.  The universal property of the finite quotient $p_H$, applied over $\Q$, gives the unique $\Q$-morphism $\mathfrak B_H$ and the displayed identity.
+Fixing one pair leaves $\binom84=70$ choices of the other four pairs, which is the geometric degree of the bottom projection. In particular both horizontal maps are nonconstant between proper integral curves and hence finite. The degree $1260/18=70$ of the top projection gives the same result by multiplicativity in the square. The target quotient has genus zero by Riemann--Hurwitz applied to the genus-zero source $\overline D_{45}$.
+\end{proof}
+
+\begin{corollary}[Closure of the comparison step]
+\label[corollary]{cor:comparison-step-closed}
+The canonical five-pair quotient is an algebraic curve equipped with the comparison morphism
+\[
+ \boxed{
+ \overline Q_H
+ \xrightarrow{\;\mathfrak B_H\;}
+ \overline D_{45}/\langle\kappa_{18}\rangle.
+ }
+\]
+Its compactified genus is $27$, and the induced action on the five $\kappa_{\mathrm{pair}}$-pairs is $S_5$.  On the distinguished ten-state fiber $\Delta_{10}$, the subgroup $\langle q_1,\kappa_{\mathrm{pair}}\rangle$ is cyclic of order $10$ and acts transitively; its quotient by $\langle\kappa_{\mathrm{pair}}\rangle$ is cyclic of order five and gives the degree-$5$ passport
+\[
+ 1^5,\qquad5,\qquad5,
+\]
+represented by
+\[
+ \boxed{\beta_5(t)=1-(1-t)^5.}
+\]
+Thus, the five $\kappa_{\mathrm{pair}}$-pairs carry two monodromy actions: on the comparison curve $\overline Q_H$ the full group $S_5$ after the canonical base change, and on the genus-zero carrier $\overline L\cong\mathbb P^1_{\Q}$ of \cref{prop:beta5} the cyclic subgroup of order five selected by $\langle q_1,\kappa_{\mathrm{pair}}\rangle$.
+\end{corollary}
+
+\begin{proposition}[Geometric deck pairing and representative duality]
+\label[proposition]{prop:typed-duality}
+The involution $\kappa_{\mathrm{pair}}$ in \cref{thm:canonical-ten-pullback} pairs distinct five-branch Hurwitz sheets.  The $h$-equivariant duality of \cref{thm:ten-involution} sends the printed representatives $R,U,P$ to simultaneous $h$-conjugates and therefore fixes their inner Nielsen classes.  Thus, the two involutions act on different objects: $\kappa_{\mathrm{pair}}$ is a deck transformation of a Hurwitz cover after the canonical base change, while $h$-duality is a representative symmetry inside one inner Nielsen point.
+\end{proposition}
+
+\begin{proof}
+The five $\kappa_{\mathrm{pair}}$-pairs listed above consist of ten distinct canonical state indices.  The dual-conjugacy certificate verifies
+\[
+ R^\vee=hRh^{-1},\qquad U^\vee=hUh^{-1},\qquad P^\vee=hPh^{-1}
+\]
+and equality of the corresponding canonical inner keys.  These two exact computations establish the stated type separation.
+\end{proof}
+
+\begin{corollary}[The seam binding and its tower]\label[corollary]{cor:beta10-tower}
+Write $s(t)=t^2$.  Then $\beta_{10}=\beta_5\circ s$, and $s$ is the quotient by $\kappa_{\mathrm{pair}}(t)=-t$: it binds the two lines $t$ and $-t$ at the seam $t=0$, its only finite ramification point, which $\beta_{10}$ sends to $0$ with index two.  Over $1$ the monodromy of $\beta_{10}$ is two five-cycles exchanged by $t\mapsto-t$, the cycle type of $q_1$ on $\Delta_{10}$ with $\kappa_{\mathrm{pair}}$ exchanging its cycles (\cref{thm:dual-two-five-ledger}).  For every $n\geq1$, the iterate $\beta_{10}^{\circ n}=(\beta_5\circ s)^{\circ n}$ is a Belyi map of degree $10^n$ over $\Q$, branched only over $\{0,1,\infty\}$; each level repeats the seam binding of index two followed by the five-cycle carrier $\beta_5$.
+\end{corollary}
+
+\begin{proof}
+Substitution gives $\beta_5(t^2)=1-(1-t^2)^5=\beta_{10}(t)$, and degrees multiply under composition.  Since $\beta_{10}'=10t(t-1)^4(t+1)^4$, the critical values of $\beta_{10}$ are $0$ and $1$, and $\beta_{10}$ fixes $0$, $1$ and $\infty$; the chain rule keeps every critical value of $\beta_{10}^{\circ n}$ in $\{0,1,\infty\}$.
+\end{proof}
+
+\begin{remark}[Finite dual-two-five carrier]\label[remark]{rem:dual-two-five-scope}
+The ten-state cell carries a cyclic coordinate together with two explicitly certified involutions.  The phase pairing $\kappa_{\mathrm{pair}}$ exchanges equal phases across the two $q_1$-cycles and underlies the canonical set-stabilizer pullback.  The native return $\kappa_{\mathrm{ret}}$ reverses the $q_1$ orientation and gives the dihedral action of \cref{thm:ten-state-native-return}.  Under the full braid group the five-branch seed has an orbit of $107{,}280=5\cdot21{,}456$ states, and the five simultaneous-collision pure braids, each the product of the pure twists $A_{ij}$ with $i+j$ fixed modulo five, have five orbits of size $21{,}456$ on it, while \cref{thm:width-eleven-boundary} supplies the global genus-zero width-$11$ boundary decomposition.
+\end{remark}
+
+\begin{corollary}[Maps among the boundary covers]\label[corollary]{cor:beta5-carriers}
+The degree-$18$ mixed-boundary cover, the canonical ten-state pullback, the cyclic carrier and the four width-$11$ components are related by the following maps.
+\begin{enumerate}
+\item[\textnormal{(a)}] The normalized mixed divisor of the five-branch component maps to the colored $j$-line; the width of $q_4^2$ splits it into $\overline D_{45}$ of width one and degree $18$ and $\overline{\mathcal B}_0\sqcup\cdots\sqcup\overline{\mathcal B}_3$ of width $11$ and degree $4\cdot66=264$, all of genus zero, with $\kappa_{11}$ exchanging $\overline{\mathcal B}_0\leftrightarrow\overline{\mathcal B}_2$ and $\overline{\mathcal B}_1\leftrightarrow\overline{\mathcal B}_3$.
+\item[\textnormal{(b)}] Over the degree-$126$ base change $\overline B_H$, the maps $\overline R_H:\overline L_{10,H}\to\overline D_{45}$ and $\mathfrak B_H:\overline Q_H\to\overline D_{45}/\langle\kappa_{18}\rangle$, of degree $70$, and the quotients $p_H$ and $\pi_{45}$, of degree two, form the commutative square of \cref{thm:comparison-morphism-final}.
+\item[\textnormal{(c)}] The cell $\Delta_{10}$ is the fiber of $\beta_{10}$ near $1$, with $q_1$ the local monodromy there and $\kappa_{\mathrm{pair}}(t)=-t$; the map $v=t^2$ carries it to the fiber of $\beta_5$, the five $\kappa_{\mathrm{pair}}$-pairs to its five points, and $q_1$ to $\sigma_1$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Part \textnormal{(a)} is \cref{prop:mixed-boundary-monodromy,thm:width-eleven-boundary}, part \textnormal{(b)} is \cref{thm:canonical-ten-pullback,thm:comparison-morphism-final}, and part \textnormal{(c)} is \cref{thm:dual-two-five-ledger,cor:beta10-tower} with $\beta_{10}=\beta_5(t^2)$.
+\end{proof}
+
+\section{Common refinements from three through ten branches}\label{sec:mobility}
+
+The explicit three-point realization and the four-/five-branch components admit two exact refinement diagrams:
+\[
+ \mathcal H'_{5}(2A,3A,3A,3A,3A)
+ \longrightarrow
+ \mathcal H_{3}(2A,23A,23B),
+\]
+\[
+ \mathcal H_{5}(2A,2A,2A,2A,3A)
+ \longrightarrow
+ \mathcal H_{4}(2A,2A,3A,5A).
+\]
+Both arrows denote contraction on the indicated boundary strata, with the required pair markings. The second arrow is the width-five clutching map of \cref{thm:clutch}.  This section constructs the first arrow exactly, joins the two five-branch components through the class-restricted minimal six-branch refinement, upgrades both collision faces to explicit algebraic tail models over $\Q$, and then constructs the separate ten-involution refinement layer.  Huang et al.\ \cite{HuangEtAl} print their triple for Magma's right action.  Read with left composition, the same permutations give the product-one tuple $(g_1,g_2,g_3)$ with $g_2,g_3$ their printed $g_3,g_2$; this section uses that left-action tuple, and the ATLAS class programs place $g_2$ in $23A$ and $g_3$ in $23B$.
+
+\begin{proposition}[Codimension-one four-to-three collision obstruction]\label[proposition]{prop:collision-obstruction}
+A single collision of the class vector $(2A,2A,3A,5A)$ produces at most one conjugacy class absent from the original vector, whereas the target triple $(2A,23A,23B)$ requires both $23A$ and $23B$.
+\end{proposition}
+
+\begin{proof}
+A single collision replaces two adjacent entries by one product and leaves two entries unchanged.  It can therefore introduce at most one conjugacy class absent from the original vector.  The target triple requires the two new classes $23A$ and $23B$, establishing the obstruction.
+\end{proof}
+
+\begin{lemma}[Two-involution product obstruction for $23$-elements]\label[lemma]{lem:two-involution-obstruction}
+Products of two involutions in $M_{23}$ avoid the classes $23A$ and $23B$.
+\end{lemma}
+
+\begin{proof}
+Inversion exchanges the classes $23A$ and $23B$ \cite{Atlas,HuangEtAl}.  If $g=ab$ with $a^2=b^2=1$, then
+\[
+ aga=a(ab)a=ba=(ab)^{-1}=g^{-1}.
+\]
+Thus, $g$ would be conjugate to $g^{-1}$ in $M_{23}$, contrary to the two distinct inverse $23$-classes.
+\end{proof}
+
+\begin{theorem}[Exact five-branch refinement of the published triple]\label{thm:three-five-refinement}
+Let $(g_1,g_2,g_3)$ be the explicit product-one tuple of \cite{HuangEtAl}, with class vector $(2A,23A,23B)$.  There are $3A$ elements $a_2,b_2,a_3,b_3$ such that
+\[
+ g_2=a_2b_2,
+ \qquad
+ g_3=a_3b_3,
+\]
+and the five-tuple
+\[
+ (g_1,a_2,b_2,a_3,b_3)
+\]
+has class vector $(2A,3A,3A,3A,3A)$, product one, and generated group $M_{23}$.  One exact choice is
+\begin{align*}
+ a_2={}&(1\,2\,15)(3\,12\,7)(4\,8\,18)(6\,23\,14)(9\,10\,16)(11\,21\,17),\\
+ b_2={}&(2\,17\,18)(3\,6\,7)(5\,8\,22)(9\,14\,11)(12\,15\,13)(19\,20\,23),\\
+ a_3={}&(1\,9\,16)(2\,18\,8)(3\,7\,22)(4\,10\,11)(5\,13\,19)(15\,17\,21),\\
+ b_3={}&(1\,8\,6)(2\,22\,19)(3\,11\,12)(5\,14\,20)(7\,13\,21)(15\,23\,16).
+\end{align*}
+For each of $g_2$ and $g_3$, the exact class search finds $138$ ordered factorizations of type $3A\cdot3A$ and zero of types $2A\cdot2A$, $2A\cdot3A$, and $3A\cdot2A$.
+\end{theorem}
+
+\begin{proof}[Computational proof]
+The refinement verifier reconstructs the $2A$ and $3A$ conjugacy classes in the published degree-$23$ copy of $M_{23}$, of sizes $3{,}795$ and $56{,}672$.  For each target $g_i$, it solves $ab=g_i$ by iterating the first class and testing the forced second factor.  It obtains the stated factorization counts, verifies the printed identities $a_2b_2=g_2$ and $a_3b_3=g_3$, and checks product one for the refined tuple.  The generated subgroup has order $10{,}200{,}960$.
+\end{proof}
+
+\begin{remark}[The central piece at the double collision]\label[remark]{rem:tetragonal-central}
+Colliding $a_2$ with $b_2$ and $a_3$ with $b_3$ contracts the refinement to $(g_1,g_2,g_3)$: the admissible cover at that corner of $\overline{\mathcal H}'_5$ has the three-point cover as its central piece, glued at its two $23$-cycle points to bubbles with branch cycles $(a_i,b_i,g_i^{-1})$, $i=2,3$.  The central piece is the genus-$4$ curve $X$ with its degree-$23$ function $t$, and its two nodes are the totally ramified points $P_\pm$ over $t=\pm\sqrt{-23}$, exchanged by $\Gal(\Q(\sqrt{-23})/\Q)$ as \cref{lem:two-involution-obstruction} and the branch-cycle lemma require.  \cite{Tetragonal} writes $X$ in exact coordinates over $\Q$, with a degree-$4$ coordinate $w$ satisfying $w(P_\pm)t(P_\pm)=1$; this fixes the central piece and both nodes of the corner explicitly.
+\end{remark}
+
+\begin{corollary}[Factorization obstruction for the five-branch class]\label[corollary]{cor:refinement-obstruction}
+Every refinement from $(2A,23A,23B)$ to $(2A,2A,2A,2A,3A)$ using exactly two local monodromies over each $23$-branch has factorization count zero.
+\end{corollary}
+
+\begin{proof}
+Beyond the original $2A$ entry, the two splits would have to use three further $2A$ entries and one $3A$ entry.  Partitioning these four factors into two pairs forces one pair of type $2A\cdot2A$ and the other of mixed type.  The exact factorization count in \cref{thm:three-five-refinement} is zero for all three such ordered types; alternatively, the involution-pair case is covered directly by \cref{lem:two-involution-obstruction}.
+\end{proof}
+
+\begin{theorem}[Class-restricted minimal six-branch common refinement]\label{thm:six-bridge}
+A common six-branch Hurwitz component joins the two five-branch components and has class multiset
+\[
+ \boxed{\{2A,2A,2A,3A,3A,3A\}.}
+\]
+In the left-action convention used for the published tuple, one product-one generating representative is
+\begin{align*}
+ u={}&(1\,15\,6)(2\,18\,16)(4\,20\,9)(5\,8\,22)(7\,12\,21)(10\,14\,19),\\
+ v={}&(1\,6\,16)(2\,15\,18)(4\,7\,21)(8\,22\,13)(9\,20\,12)(10\,17\,19),\\
+ h_3={}&(1\,15)(2\,19)(3\,8)(4\,17)(6\,7)(11\,23)(12\,21)(14\,18),\\
+ h_4={}&(2\,7)(4\,13)(6\,8)(9\,22)(10\,11)(14\,17)(15\,20)(16\,18),\\
+ h_5={}&(1\,20)(3\,7)(4\,18)(6\,19)(9\,22)(10\,23)(13\,17)(14\,16),\\
+ h_6={}&(3\,19\,14)(4\,21\,15)(5\,7\,8)(10\,17\,11)(12\,16\,20)(13\,22\,18).
+\end{align*}
+The tuple $(u,v,h_3,h_4,h_5,h_6)$ has class type $(3A,3A,2A,2A,2A,3A)$ and generates $M_{23}$.  It has two certified collision faces:
+\begin{enumerate}[label=\textnormal{(\alph*)},leftmargin=2.4em]
+\item fusing $uv$ recovers exactly the printed seed of the $(2A,2A,2A,2A,3A)$ component;
+\item fusing $h_4h_5\in3A$ and reordering gives a tuple of type $(2A,3A,3A,3A,3A)$ lying in the same colored braid component as the five-branch refinement of the published $(2A,23A,23B)$ tuple.
+\end{enumerate}
+Among common refinements with six local classes in $\{2A,3A\}$ and one elementary fusion producing each five-branch face, six branches are minimal and the two target passports force the class multiset.
+\end{theorem}
+
+\begin{proof}[Exact finite proof]
+The bridge certificate verifies product one, class membership, and generated group order $10{,}200{,}960$.  It checks $uv=h_1$, where $h_1$ is the first $2A$ entry of the verified five-branch seed; the complete $3A$ class search gives $2688$ ordered $3A\cdot3A$ factorizations of this $2A$ element.  Thus, collision \textnormal{(a)} recovers the five-branch seed exactly.
+
+For the other face, the certificate verifies $h_4h_5\in3A$.  After the indicated collision and two Hurwitz moves that place the unique $2A$ entry first, one obtains an ordered tuple of type $(2A,3A,3A,3A,3A)$.  The two reordering moves are $q_2q_1$.  An explicit word of length $14$ in the colored generators $q_1^2,q_2,q_3,q_4$ and their inverses then carries the five-branch refinement of \cref{thm:three-five-refinement} to the resulting inner Nielsen class.  Because two letters are $q_1^2$, the word has length $16$ in the ordinary braid generators.  The certificates store the word, its SHA-256 digest, and a verifier that reapplies every move before final canonicalization.  This colored five-branch certificate is independent of the $29{,}005$-move full $B_{10}$ certificate of \cref{thm:ten-involution}.
+
+For the stated class-restricted problem, minimality is formal.  The two target passports are distinct and both have five branches, so a strict common refinement by one elementary split requires at least six branches.  At six branches, obtaining $(2A,3A^4)$ by one fusion and $(2A^4,3A)$ by another forces one $2A,2A$ pair to fuse to $3A$ and one $3A,3A$ pair to fuse to $2A$.  The source multiset is therefore $(2A^3,3A^3)$, which the displayed tuple realizes.
+\end{proof}
+
+\begin{theorem}[Algebraic models of the two collision tails]\label{thm:collision-tails}
+For the $3A+3A\to2A$ collision $uv=h_1$ of \cref{thm:six-bridge}, the degree-$23$ tail decomposes over $\Q$ as
+\[
+ 2\alpha_6\;\sqcup\;2\alpha_4\;\sqcup\;3\operatorname{id},
+\]
+where
+\[
+ \boxed{\alpha_6(x)=\left(\frac{12x^2+12x-1}{12x^2-12x-1}\right)^3},
+ \qquad
+ \boxed{\alpha_4(x)=-\frac{4x(x-2)^3}{(4x+1)^3}}.
+\]
+With $u$ over $0$, the node over $1$, and $v$ over $\infty$, their passports are
+\[
+ \alpha_6:\quad (3,3),\ (2,2,1,1),\ (3,3),
+\]
+and
+\[
+ \alpha_4:\quad (3,1),\ (2,2),\ (3,1).
+\]
+
+For the $2A+2A\to3A$ collision $h_4h_5\in3A$, the degree-$23$ tail decomposes over $\Q$ as
+\[
+ \beta_6\;\sqcup\;4\beta_3\;\sqcup\;\beta_2\;\sqcup\;3\operatorname{id},
+\]
+where
+\[
+ \boxed{\beta_6(x)=\frac{(x^3+1)^2}{4x^3}},
+ \qquad
+ \boxed{\beta_3(x)=\frac{4x^3-3x+1}{2}},
+ \qquad
+ \boxed{\beta_2(x)=\frac{x^2}{x^2+1}}.
+\]
+Their passports are
+\[
+ \beta_6:\quad (2,2,2),\ (2,2,2),\ (3,3),
+\]
+\[
+ \beta_3:\quad (2,1),\ (2,1),\ (3),
+ \qquad
+ \beta_2:\quad (2),\ (2),\ (1,1).
+\]
+For every nontrivial component above, the corresponding transitive small-degree Nielsen triple is unique up to simultaneous conjugacy.  Hence, these rational maps realize the actual restricted permutation triples of the two collision tails.
+\end{theorem}
+
+\begin{proof}[Exact algebraic and finite proof]
+For the first face, the subgroup $\langle u,v\rangle$ has natural-orbit degrees
+\[
+ 6,6,4,4,1,1,1.
+\]
+The identities
+\[
+ (12x^2+12x-1)^3-(12x^2-12x-1)^3
+ =72x(12x^2+1)^2
+\]
+and
+\[
+ 4x(x-2)^3-(2x^2+10x-1)^2=-(4x+1)^3
+\]
+give the stated branch multiplicities directly.  For the second face, $\langle h_4,h_5\rangle$ has natural-orbit degrees
+\[
+ 6,3,3,3,3,2,1,1,1,
+\]
+and direct factorization of $\beta_6$, $\beta_3$, $\beta_2$ and of their differences from $1$ gives the displayed passports.  The collision-tail certificate independently restricts the printed degree-$23$ permutations to every natural orbit and compares the resulting cycle profiles.  Exhaustive enumeration in $S_2,S_3,S_4,S_6$ gives one simultaneous-conjugacy orbit for each required transitive passport, so profile agreement identifies the restricted triples.
+\end{proof}
+
+\begin{corollary}[Arithmetic genus check for the common refinement]\label[corollary]{cor:six-genus-check}
+The two admissible collision presentations have arithmetic genus $8$, equal to the genus of a smooth degree-$23$ cover with class multiset $(2A^3,3A^3)$.
+\end{corollary}
+
+\begin{proof}
+For the six-branch passport,
+\[
+ 2g-2=-46+3\cdot8+3\cdot12=14,
+\]
+so $g=8$.  On the $3A+3A\to2A$ face, the tail has seven connected components and the $2A$ node has $15$ branches; adjoining the genus-zero main component gives first Betti number $15-(7+1)+1=8$.  On the $2A+2A\to3A$ face, the tail has nine components and the $3A$ node has $11$ branches, so the dual graph has first Betti number $11-(9+1)+1=2$.  The main $(2A,3A^4)$ component has genus $6$ by Riemann--Hurwitz, giving $6+2=8$.
+\end{proof}
+
+\subsection{A ten-involution refinement layer}
+
+\begin{theorem}[Exact ten-involution refinements and five-pair fusion]\label{thm:ten-involution}
+The following exact statements hold.
+\begin{enumerate}[label=\textnormal{(\alph*)},leftmargin=2.4em]
+\item The printed five-branch seed of type $(2A,2A,2A,2A,3A)$ admits an explicit product-one generating refinement
+\[
+ T=(t_1,\ldots,t_{10})\in(2A)^{10}
+\]
+whose five consecutive pair products recover that seed.  The associated degree-$23$ source genus is $18$.
+\item An explicit word of length $29{,}005$ in the full braid generators $q_1,\ldots,q_9$ carries $T$ to a ten-tuple whose consecutive $2+4+4$ block products are simultaneously conjugate to the published tuple $(g_1,g_2,g_3)$ of type $(2A,23A,23B)$.
+\item In the published degree-$23$ copy there is a unique element
+\[
+ h=(1\,5)(2\,22)(3\,8)(7\,20)(10\,17)(11\,21)(12\,14)(18\,23)
+\]
+in $C_{M_{23}}(g_1)$ satisfying
+\[
+ h g_2^{-1}h^{-1}=g_3,
+ \qquad
+ h g_3^{-1}h^{-1}=g_2.
+\]
+It is an involution in class $2A$.
+\item Independently of the ten-tuple in \textnormal{(b)}, the published tuple admits a product-one generating refinement
+\[
+ R=(r_1,\ldots,r_{10})\in(2A)^{10}
+\]
+with exact quadratic branch-cycle symmetry
+\[
+ \sigma_h(r_i)=r_{\iota(i)},
+ \qquad
+ \sigma_h(x)=h x^{-1}h^{-1},
+ \qquad
+ \iota=(3\,10)(4\,9)(5\,8)(6\,7),
+\]
+with positions $1$ and $2$ fixed.
+\item A twelve-move interleaving braid sends $R$ to a ten-tuple $U$ whose consecutive pair products
+\[
+ P_i=u_{2i-1}u_{2i}
+ \qquad(1\leq i\leq5)
+\]
+have orders $(2,2,3,2,2)$, product one, and generated group $M_{23}$.  An eight-move full-$B_5$ word carries the printed target five-branch seed to $P=(P_1,\ldots,P_5)$ modulo simultaneous conjugacy.  Moreover, $\ord(P_3P_4)=11$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Exact computational proof]
+The ten-involution verifier reconstructs both printed ten-tuples, replays every letter of the $29{,}005$-move and twelve-move words, and verifies all block products.  The first tuple has ten entries of index eight, so
+\[
+ 2g-2=-46+10\cdot8=34,
+\]
+which gives $g=18$.  Centralizer enumeration proves uniqueness and the displayed identities for $h$.  The verifier checks the label involution entry by entry.  The five fused entries have the stated orders and product, and their generated subgroup has order $10{,}200{,}960$.  The verifier replays the stored eight-move word in the canonical five-branch quotient and reaches the canonical key of $P$.
+\end{proof}
+
+\begin{theorem}[Framed multiplier stabilization packet]\label{thm:arithmetic-stabilization}
+Let $h$ be the descent involution of \cref{thm:ten-involution}.  Applying
+\[
+ q_3^{-1}q_2^{-1}q_1^2q_2^{-1}q_1q_3^2q_2^{-1}
+\]
+to the published four-factor $23A$ block and defining the $23B$ block by the same $h$-equivariant reversal gives a product-one $2A^{10}$ refinement $R^{\rm st}$.  The same twelve-move interleaving fuses $R^{\rm st}$ to a generating tuple $P^{\rm st}$ of orders $(2,2,3,2,2)$, and
+\[
+ q_4q_3^{-1}q_4q_3^{-1}q_2q_1^{-1}q_2q_1q_3
+\]
+carries the printed target seed to $P^{\rm st}$ modulo simultaneous conjugacy.
+
+For the four entries $A_1,\ldots,A_4$ of the stabilized $23A$ block,
+$\bigl(\ord(hA_1),\ldots,\ord(hA_4)\bigr)=(4,3,5,3)$.  With $a=A_3$ and $r=ha$, exactly three elements $x\in C_{M_{23}}(h)$ satisfy
+\[
+ x^2=h,\qquad x^{-1}rx=r^2,
+\]
+and therefore $\langle r,h\rangle\cong D_{10}<\langle r,x\rangle\cong F_{20}$.  The set
+$\mathcal P=\{r^i,r^ih:i\in\mathbb Z/5\mathbb Z\}$ has ten rigidified markings; right multiplication by $h$ pairs them freely.
+
+Conjugation by $x$ fixes $h$ and sends $r$ to $r^2$, so
+\[
+ x^{-1}(r^ih^p)x=r^{2i}h^p,\qquad i\in\mathbb Z/5\mathbb Z,\ p\in\{0,1\}:
+\]
+it multiplies the five cyclic positions by $2$ and preserves the pairing by $h$.  Since $2$ has order four modulo $5$, it generates $(\mathbb Z/5\mathbb Z)^\times$, and $x^2=h$ acts as $i\mapsto-i$.  Under $r^ih^p\leftrightarrow(i,p)$ this is the multiplier $X(n,p)=(2n,p)$ of \cref{thm:dual-two-five-ledger}.  Write $(u_1,\ldots,u_{10})$ for the interleaved tuple, so that the entries of $P^{\rm st}$ are $u_{2i-1}u_{2i}$; exchanging $u_5,u_6$ replaces the order-three entry $u_5u_6$ by its inverse, since $u_6u_5=(u_5u_6)^{-1}$.
+\end{theorem}
+
+\begin{proof}[Exact finite and frame-theoretic proof]
+The certificate replays both nine-move words and the twelve-move interleaving, verifies $h$-equivariance, the target canonical key, and generated group order $10{,}200{,}960$.  It enumerates $C_{M_{23}}(h)$ of order $2688$, finds exactly three stated multiplier lifts, and verifies $|\langle r,x\rangle|=20$.  The doubling formula follows from $x\in C_{M_{23}}(h)$ and $x^{-1}rx=r^2$, and the certificate checks it on all ten markings for each of the three lifts; the swap identity holds because $u_5,u_6$ are involutions.  The doubling acts on markings and not as a power map on the tuple: the branch-cycle lemma controls conjugacy classes of inertia powers. Paths to different punctures may introduce different conjugators. For example, apply exponent $11$ modulo $30$ to the tuple of \cref{sec:four}. This fixes $g_1,g_2,g_4$ and inverts $g_3$. The new product cannot be one, since cancellation would give $g_3^{-1}=g_3$. Simultaneous conjugation cannot repair this failure.
+\end{proof}
+
+\begin{remark}[Ordering and the elliptic fiber]\label[remark]{rem:1728-ordering-role}
+The reduced inertia over $j=1728$ is $2^{1470}$, so every elliptic point has ramification index two.  The marking set $\mathcal P$ is defined in the ordered pointed frame of this refinement; the equal-class ordering is kept through arithmetic transport and dropped only on passing to the reduced quotient.
+\end{remark}
+
+\begin{proposition}[Local factorization orbit structure]\label[proposition]{prop:factorization-orbits}
+Fix $z\in2A$.  Under conjugation by $C_{M_{23}}(z)$, the $2688$ ordered factorizations
+\[
+ z=uv,
+ \qquad u,v\in3A,
+\]
+split into four orbits of sizes
+\[
+ \boxed{1344,\ 896,\ 224,\ 224.}
+\]
+The orbit used in \cref{thm:six-bridge} is the unique orbit whose subgroup $\langle u,v\rangle$ has natural-sheet orbits
+\[
+ 6+6+4+4+1+1+1;
+\]
+it has size $1344$ and factorization stabilizer of order two.
+
+The $98$ ordered factorizations
+\[
+ z=ab,
+ \qquad a,b\in2A,
+\]
+split into two centralizer orbits of sizes
+\[
+ \boxed{84+14.}
+\]
+Their natural-sheet orbit decompositions are respectively
+\[
+ 4+4+2+2+2+2+2+2+1+1+1
+\]
+and
+\[
+ 4+4+4+4+1+1+1+1+1+1+1.
+\]
+\end{proposition}
+
+\begin{proof}[Exact computational proof]
+Two independent centralizer computations enumerate the complete $3A$ and $2A$ classes, force the second factor from the first, enumerate the relevant centralizers, and close every conjugation orbit.  The first computation returns $2688$ factorizations and orbit sizes $1344,896,224,224$; the natural-orbit census singles out the displayed $1344$ orbit.  The second returns $98$ factorizations and orbit sizes $84,14$ with the two displayed sheet decompositions.  Since $ab$ is an involution exactly when the involutions $a$ and $b$ commute, every nontrivial transitive local group in the second calculation is a quotient of the Klein four group.
+\end{proof}
+
+\begin{proposition}[Rational local models and the five-pair genus count]\label[proposition]{prop:five-pair-tail-ledger}
+Put
+\[
+ \nu_4(x)=\frac{(x^2+1)^2}{4x^2},
+ \qquad
+ \nu_2(x)=\frac{x^2}{x^2+1}.
+\]
+The map $\nu_4$ has passport
+\[
+ (2,2),\ (2,2),\ (2,2),
+\]
+and $\nu_2$ has passport
+\[
+ (2),\ (2),\ (1,1)
+\]
+up to permutation of the three branch values.  Consequently, the size-$84$ $2A\cdot2A\to2A$ orbit has local tail model
+\[
+ 2\nu_4\ \sqcup\ 6\nu_2^{(\pi)}\ \sqcup\ 3\operatorname{id},
+\]
+where the six degree-two components are appropriate $S_3$-translates of $\nu_2$, while the size-$14$ orbit has model
+\[
+ 4\nu_4\ \sqcup\ 7\operatorname{id}.
+\]
+
+For the ten-tuple $U$ of \cref{thm:ten-involution}, pairs $1$ and $5$ have the size-$84$ profile, pairs $2$ and $4$ have the size-$14$ profile, and pair $3$ has the $2A\cdot2A\to3A$ tail
+\[
+ \beta_6\sqcup4\beta_3\sqcup\beta_2\sqcup3\operatorname{id}
+\]
+of \cref{thm:collision-tails}.  Their arithmetic-genus contributions are
+\[
+ \boxed{4,\ 4,\ 2,\ 4,\ 4,}
+\]
+whose sum is $18$.
+\end{proposition}
+
+\begin{proof}
+The identities
+\[
+ (x^2+1)^2-4x^2=(x^2-1)^2
+\]
+and the pole orders at $0$ and $\infty$ give the passport of $\nu_4$.  The fibers of $\nu_2$ over $0,1,\infty$ have profiles $(2),(2),(1,1)$.  Restricting the five printed involution pairs to their natural-sheet orbits gives exactly the decompositions stated above.
+
+For a $2A$ node, there are $15$ branches.  Both $2A\cdot2A\to2A$ tail types have $11$ connected components, so each contributes $15-11=4$ to the first Betti number of the dual graph.  The $3A$ node has $11$ branches and its tail has nine components, contributing $11-9=2$.  Thus, the five simultaneous tails contribute $4+4+2+4+4=18$, equal to the source genus of $2A^{10}$.
+\end{proof}
+
+\begin{proposition}[Conjugacy collapse of the raw dual tuple]
+\label[proposition]{prop:dual-conjugacy-collapse}
+Let
+\[
+ R=(r_1,\ldots,r_{10})
+\]
+be the branch-cycle-equivariant refinement of
+\cref{thm:ten-involution}, and define
+\[
+ \sigma_h(x)=h x^{-1}h^{-1},
+ \qquad
+ R^\vee=(\sigma_h(r_1),\ldots,\sigma_h(r_{10})).
+\]
+Every $r_i$ belongs to $2A$ and is therefore an involution.  Consequently,
+\[
+ \boxed{R^\vee=hRh^{-1}}
+\]
+entry by entry.  Apply the same twelve-move interleaving braid to $R$ and $R^\vee$ to obtain $U$ and $U^\vee$, and let $P,P^\vee$ denote their five consecutive pair products.  Then
+\[
+ \boxed{U^\vee=hUh^{-1},\qquad P^\vee=hPh^{-1}.}
+\]
+Thus,
+\[
+ [R^\vee]=[R],\qquad [U^\vee]=[U],\qquad [P^\vee]=[P]
+\]
+in the corresponding inner Nielsen moduli.  Thus, the two permutation representatives determine one inner Nielsen point, and their representative-level exchange remains inside that point.  The exact identities
+\[
+ h^2=1,
+ \qquad
+ \sigma_h(h)=h,
+ \qquad
+ h\sigma_h(h)=1
+\]
+are representative identities. The map $\sigma_h$ is an anti-automorphism.
+\end{proposition}
+
+\begin{proof}
+Since $r_i^2=1$,
+\[
+ \sigma_h(r_i)=h r_i^{-1}h^{-1}=h r_i h^{-1}
+\]
+for every $i$, proving the first identity.  Hurwitz moves commute with
+simultaneous conjugation, so applying the same braid word to both tuples
+preserves this equality and gives $U^\vee=hUh^{-1}$.  Pair multiplication
+then gives $P_i^\vee=h P_i h^{-1}$ for every $i$.  Inner Nielsen classes are
+simultaneous-conjugacy classes, which proves the moduli statement.  The
+exact permutation certificate checks the last three identities directly.
+\end{proof}
+
+\begin{proposition}[Exact fixed/dual fiber of the cyclic quotient]
+\label[proposition]{prop:beta5-fixed-dual}
+Put
+\[
+ \beta_5(t)=1-(1-t)^5,
+ \qquad x=1-t,
+\]
+and let
+\[
+ Z_5=\beta_5^{-1}(0)=\Spec A_5,
+ \qquad
+ A_5=\Q[x]/(x^5-1).
+\]
+Then $Z_5$ is finite \'etale of degree five over $\Q$ and
+\[
+ \boxed{A_5\simeq\Q\times\Q(\zeta_5).}
+\]
+The involution
+\[
+ \jmath(x)=x^{-1}=x^4
+\]
+has coefficients in $\Q$; in the $t$-coordinate it is
+\[
+ \jmath(t)=\frac{t}{t-1}.
+\]
+Its scheme-theoretic fixed locus is exactly
+\[
+ \boxed{Z_5^\jmath=\{x=1\}=\{t=0\}\simeq\Spec\Q.}
+\]
+The primitive central idempotent of this fixed factor is
+\[
+ \boxed{
+ e_{\mathrm{fix}}
+ =\frac{1+x+x^2+x^3+x^4}{5},
+ }
+\]
+and multiplication by $e_{\mathrm{fix}}$ on $A_5$ has rank one and trace
+one.  Thus $A_5$ meets the criterion of \cref{thm:b27-target} through its rational fixed factor, and $\jmath$ has the form $t\mapsto t/(t-1)$ of the involution $\tau$ in \cref{prop:symmetric-fiber}, which by contrast acts freely on $A_2$.
+\end{proposition}
+
+\begin{proof}
+The factorization
+\[
+ x^5-1=(x-1)\Phi_5(x)
+\]
+is square-free in characteristic zero, and $\Phi_5$ is irreducible over
+$\Q$.  The Chinese remainder theorem therefore gives
+\[
+ A_5\simeq\Q[x]/(x-1)\times\Q[x]/(\Phi_5)
+ \simeq\Q\times\Q(\zeta_5).
+\]
+On $A_5$, inversion is $x\mapsto x^4$.  The fixed subscheme is cut out by
+$x-x^4$ together with $x^5-1$, and
+\[
+ \gcd(x^5-1,x-x^4)=x-1.
+\]
+Hence, the fixed locus is $\Spec\Q$.  The displayed idempotent evaluates to
+one at $x=1$ and to zero at every nontrivial fifth root of unity, so it is
+the central projector of the $\Q$-factor.  Its multiplication matrix has
+rank one and trace one.
+\end{proof}
+
+\begin{proposition}[Quadratic dual complement and the decomposition $N^3=N$]
+\label[proposition]{prop:beta5-ledger}
+Let $\jmath$ be the involution of
+\cref{prop:beta5-fixed-dual} and put
+\[
+ y=x+x^{-1}.
+\]
+Then
+\[
+ \boxed{
+ A_5^{\jmath}
+ \simeq
+ \Q[y]/\bigl((y-2)(y^2+y-1)\bigr)
+ \simeq
+ \Q\times\Q(\sqrt5).
+ }
+\]
+On the nonfixed factor,
+\[
+ B=\Q[x]/(\Phi_5(x))\simeq\Q(\zeta_5)
+\]
+one has
+\[
+ B^{\jmath}=\Q(\sqrt5),
+ \qquad
+ \boxed{[B:B^{\jmath}]=2.}
+\]
+Thus,
+\[
+ \Spec\Q(\zeta_5)\longrightarrow\Spec\Q(\sqrt5)
+\]
+is the finite \'etale quadratic dual quotient in the cyclic fiber.
+
+Set $K=\Q(\sqrt5)$.  After base change to $K$, define
+\[
+ \boxed{
+ N=\frac{\sqrt5}{5}\,(-y^2+y+2)
+ \in A_5^{\jmath}\otimes_{\Q}K.
+ }
+\]
+Then
+\[
+ N^3=N,
+\]
+and $N$ takes the values
+\[
+ 0,\quad +1,\quad -1
+\]
+on the three $\jmath$-orbits
+\[
+ \{1\},\qquad
+ \{\zeta_5,\zeta_5^{-1}\},\qquad
+ \{\zeta_5^2,\zeta_5^{-2}\}.
+\]
+Consequently,
+\[
+ A_5^{\jmath}\otimes_{\Q}K
+ \simeq K[N]/(N^3-N),
+\]
+with projectors
+\[
+ e_0=1-N^2,
+ \qquad
+ e_+=\frac{N^2+N}{2},
+ \qquad
+ e_-=\frac{N^2-N}{2}.
+\]
+Moreover,
+\[
+ \boxed{e_0=e_{\mathrm{fix}}=\frac{y^2+y-1}{5},}
+\]
+while the nontrivial element of $\Gal(K/\Q)$ sends
+\[
+ N\longmapsto-N,
+ \qquad
+ e_+\longleftrightarrow e_-,
+ \qquad
+ e_0\longmapsto e_0.
+\]
+Finally,
+\[
+ \boxed{
+ \beta_5(e_0)=e_0,
+ \qquad
+ \beta_5(1-N^2)=1-N^{10}=e_0.
+ }
+\]
+Thus $Z\mapsto N$ identifies $K[Z]/(Z^3-Z)$ with $A_5^{\jmath}\otimes_{\Q}K$ and carries the zero-factor projector $1-Z^2$ to $e_{\mathrm{fix}}$: the target normal form of \cref{thm:b27-target}, with $Z^3-Z$ in place of $Z^{27}-Z$.  The nonfixed factor $\Q(\zeta_5)$ is a free quadratic \'etale algebra over its $\jmath$-invariants, as $A_2$ is over $A_2^\tau$ in \cref{prop:symmetric-fiber}.
+\end{proposition}
+
+\begin{proof}
+The invariant subspace of $A_5$ under $x\mapsto x^{-1}$ has basis
+\[
+ 1,\qquad x+x^{-1},\qquad x^2+x^{-2}.
+\]
+Since
+\[
+ y^2=2+x^2+x^{-2},
+\]
+the element $y$ generates the invariant algebra.  Direct reduction modulo $x^5-1$ gives
+\[
+ (y-2)(y^2+y-1)=0,
+\]
+which proves the invariant-algebra presentation.  The quadratic factor has
+discriminant $5$, giving the second displayed isomorphism.
+
+On $B=\Q(\zeta_5)$, inversion is complex conjugation, so its fixed field is
+the maximal real subfield
+\[
+ \Q(\zeta_5+\zeta_5^{-1})=\Q(\sqrt5).
+\]
+The extension therefore has degree two.
+
+Over $K$, the three roots of the invariant polynomial are
+\[
+ 2,\qquad \frac{\sqrt5-1}{2},\qquad
+ -\frac{\sqrt5+1}{2}.
+\]
+Substitution into the displayed formula for $N$ gives $0,1,-1$.
+Therefore, $N^3=N$ and $N$ separates the three factors, proving the
+isomorphism.  Reduction modulo
+$(y-2)(y^2+y-1)$ gives
+\[
+ 1-N^2=\frac{y^2+y-1}{5},
+\]
+which is exactly the projector of the fixed factor.  Conjugating
+$\sqrt5$ changes $N$ to $-N$ and exchanges the two nonfixed projectors.
+The last identities follow from idempotency of $e_0$ and from $N^3=N$.
+\end{proof}
+
+\begin{corollary}[Fixed/dual decomposition of the cyclic fiber]
+\label[corollary]{cor:beta5-fixed-dual}
+Central idempotents split $Z_5=\beta_5^{-1}(0)$ as
+\[
+ \boxed{
+ Z_5
+ =\Spec\Q\ \sqcup\ \Spec\Q(\zeta_5),
+ \qquad
+ Z_5^\jmath=\Spec\Q.
+ }
+\]
+The primitive central trace-one projector $e_{\mathrm{fix}}$ selects the $\Q$-rational fixed summand.  On the complementary factor, inversion has fixed field $\Q(\sqrt5)$ and gives the finite \'etale quadratic extension
+\[
+ \Q(\zeta_5)/\Q(\sqrt5).
+\]
+\end{corollary}
+
+\begin{definition}[Rigidified pair-marked boundary stack]
+\label[definition]{def:pair-marked-boundary}
+Let $\mathcal H_5^{\mathrm{ord}}$ denote the full ordered Hurwitz stack over $\Q$ of
+connected degree-$23$ covers of type $(2A,2A,3A,2A,2A)$.  Let
+\[
+ \widetilde{\mathcal H}_5^{\mathrm{pair}}
+ \longrightarrow
+ \mathcal H_5^{\mathrm{ord}}
+\]
+be the stack of compatible gluings to the five fixed tail covers. At each node record the identification of the two fibers on the punctured formal branches with inverse inertia, including the balanced identification of the gerbes. Require that the resulting permutations belong to the same copy of $M_{23}$ on the sheets of the central cover. These choices include the ordered pair splittings. All compatible identifications are retained, so no choice of sheet labels enters. Over a geometric point the choices are finite. Indeed, after trivializing the tame fibers they are bijections intertwining inverse cyclic actions, with the finite choices of branch identifications. They vary locally constantly in the \'etale topology. The group condition is intrinsic: the image generated by the core and the attached tails must equal the core image. This is invariant under relabeling and field conjugation. Thus the gluing data define a stack over $\Q$. The printed tuples witness geometric compatibility.
+
+Let $\mathfrak D_{\mathrm{pair}}$ be the corresponding balanced pair-clutching boundary stratum.  In the standard product description of a fully marked admissible-cover boundary stratum, one factor is the central five-point cover and the other five factors are the fixed rational tail covers of \cref{prop:five-pair-tail-ledger}; the factors are glued along the specified node-evaluation sections.
+\end{definition}
+
+\begin{theorem}[Global pair-clutching and core stabilization]
+\label{thm:global-pair-stabilization}
+There are morphisms of algebraic stacks over $\Q$
+\[
+ \widetilde{\mathcal H}_5^{\mathrm{pair}}
+ \xrightarrow{\ J\ }
+ \mathfrak D_{\mathrm{pair}}
+ \xrightarrow{\ S\ }
+ \mathcal H_5^{\mathrm{ord}}
+\]
+such that
+\[
+ \boxed{S\circ J=\pi,}
+\]
+where $\pi$ forgets the pair markings.  The morphism $J$ attaches the five
+fixed rational tail covers, while $S$ takes the normalized inverse image of
+the central target component and regards the five nodes as branch sections
+with monodromy equal to the corresponding pair product.
+\end{theorem}
+
+\begin{proof}
+The explicit tail maps of \cref{prop:five-pair-tail-ledger} lie over $\Q$, and their node passports agree with the restrictions of the five printed permutation pairs.  The branch pushout in the proof of \cref{lem:regluing} works in families: \'etale locally on the marked base it is the pushout of two relative branches along their common section \cite[Lemma~58.18.1]{StacksPushout}. The specified equivariant identifications glue the covers. Uniqueness on morphisms gives compatibility with changes of chart and base change, defining $J$ after the stated marking and rigidification.  By construction of the marked boundary stratum, projection to the central factor defines $S$; forgetting the five node markings turns that factor into the fused five-branch cover.  Attaching the five fixed tails and then projecting back to the central factor recovers the original cover after the pair markings are forgotten, so $S\circ J=\pi$.  This is the standard clutching/product description of marked admissible-cover boundary strata, expressed on the balanced twisted-cover normalization \cite[Prop.~4.2.2]{AbramovichCortiVistoli}, \cite{Wewers}.
+\end{proof}
+
+\begin{theorem}[Balanced five-node smoothing]
+\label{thm:five-node-smoothing}
+Work at a geometric object $\xi$ of $\mathfrak D_{\mathrm{pair}}$ in characteristic zero, or at a marked object over $k$ with a smooth deformation chart through a $k$-point and split node parameters. On this chart the five balanced target nodes have local equations
+\[
+ [\Spec A[z_i,w_i]/(z_i w_i-t_i)\,/\,\mu_{r_i}],
+ \qquad
+ (z_i,w_i)\longmapsto(\zeta z_i,\zeta^{-1}w_i).
+\]
+The five disjoint nodes admit simultaneous local smoothing parameters $t_1,\ldots,t_5$.  The diagonal specialization
+\[
+ t_1=\cdots=t_5=t
+\]
+smooths all five nodes on an \'etale-local curve through the given point, over the field of the chart.
+\end{theorem}
+
+\begin{proof}
+For a twisted node, \cite[\S\S2.1.2--2.1.3]{AbramovichCortiVistoli} gives an \'etale-local quotient chart of the displayed form, with inverse tangent characters in the balanced case, and \cite[Prop.~4.2.2]{AbramovichCortiVistoli} identifies balanced twisted covers with the normalization of the admissible-cover stack.  For a marked nodal target, disjoint nodes contribute independent local smoothing parameters, and a cover lifts once it lifts locally at each node \cite[Thm.~3.1.1, Eq.~(46)]{Wewers99}; pulling those parameters back to the balanced cover chart gives $t_1,\ldots,t_5$.  More explicitly, deformations of the pointed twisted target are unobstructed since the curve has dimension one and its nodes are disjoint. The local-to-global deformation sequence surjects onto the five local smoothing directions (the obstruction in $H^2$ of the tangent sheaf vanishes). Tameness in characteristic zero makes taking invariants exact. A finite \'etale torsor on the twisted curve lifts uniquely up to unique isomorphism across nilpotent thickenings by invariance of the \'etale site. Thus these directions extend to parameters on a smooth chart of the balanced cover stack, which is smooth by \cite[Thm.~3.0.2]{AbramovichCortiVistoli}. Complete them to \'etale coordinates and pull back the diagonal line, fixing the other coordinates at the chosen point. The coarse node parameters are $t^{r_i}$.
+\end{proof}
+
+\begin{corollary}[Closed geometric mobility diagram]\label[corollary]{cor:mobility-network}
+At the Nielsen-class and admissible-boundary level, the explicit connected refinement network is
+\[
+ (2A,23A,23B)
+ \longleftarrow
+ (2A,3A^4)
+ \longleftarrow
+ (2A^3,3A^3)
+ \longrightarrow
+ (2A^4,3A)
+ \longrightarrow
+ (2A,2A,3A,5A),
+\]
+where exact collision certificates give the first, middle, and last arrows, and the braid word above certifies membership of the middle-left face in the published five-branch refinement component.  At the all-involution level, the exact certificates give
+\[
+ (2A,23A,23B)
+ \longleftarrow
+ 2A^{10}
+ \longrightarrow
+ (2A^4,3A),
+\]
+in the precise two-part sense of \cref{thm:ten-involution}: one $B_{10}$ component contains refinements of the published triple and the target seed, while a separately certified branch-cycle-equivariant refinement fuses into the verified target five-branch component.
+\end{corollary}
+
+\section{Computational certificates}\label{sec:repro}
+The finite computations and the geometric deductions are separated as follows.  ``Machine'' means that the stated finite or symbolic datum is recomputed exactly by the verifier.  ``Machine + prose'' means that the finite input is machine-verified and the geometric conclusion is proved in the cited argument of the article.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}}
+\toprule
+Result & Verification layer & Certificate or proof \\
+\midrule
+\endfirsthead
+\toprule
+Result & Verification layer & Certificate or proof \\
+\midrule
+\endhead
+(i), (iii) & Machine & \path{computations/core/geometry_certificates/verify_m23_ordered_hurwitz.py}, \path{computations/core/geometry_certificates/verify_m23_nielsen_exhaustiveness.py}, and \path{computations/core/geometry_certificates/verify_m23_reduced_jline.py}. \\
+(ii) & Machine + prose & \path{computations/arithmetic/code/verify_m23_real_boundary.py} certifies the finite boundary data; \cref{cor:q-model,thm:index-one} prove the $\Q$-model and divisor consequences. \\
+(iv) & Machine + prose & The equation builders, the $B_{27}$ files, and \path{computations/arithmetic/code/verify_m23_monodromy_s980.py} certify the algebraic data and monodromy; \cref{sec:coefficients} proves the fiber statements. \\
+\Cref{lem:marks,cor:canonical} & Machine + prose & \path{computations/gap/m23_intrinsic_marks.g} checks every normalizer element; \path{computations/arithmetic/code/verify_m23_order15_marks.py} tests the marks on the exact order-fifteen cover. \\
+Prop.~\ref{prop:order15-boundary} & Machine + prose & \path{computations/arithmetic/code/verify_m23_order15_boundary_cover.py} with \path{computations/arithmetic/data/M23_order15_boundary_cover.json}; \path{computations/arithmetic/code/certified_monodromy.py} certifies every path-lifting step here and for the trees of \cref{thm:width-eleven-boundary}. \\
+\Cref{thm:local-fiber} & Machine + prose & \path{computations/arithmetic/code/export_m23_width1_cusps.py} and \path{computations/gap/m23_width1_cusp_field_check.g} apply every re-gluing at the three boundary points and check the icosahedral identities; \cref{lem:regluing} gives the Galois action. \\
+Prop.~\ref{prop:symmetric-fiber} & Machine + prose & \path{computations/arithmetic/code/verify_m23_symmetric_fiber.py} computes $\tau$ for eight path choices. \\
+\Cref{thm:harmonic} & Machine + prose & \path{computations/arithmetic/harmonic/exclusion/} encloses the real classes, the invariant $J$ and the lattice bound; \path{computations/arithmetic/harmonic/real30/} constructs the $30$ real covers over $\lambda=2$. \\
+(v) & Machine + prose & \path{computations/core/geometry_certificates/m23_five_branch_clutching.cpp} certifies the width-five cycles and clutching bijections; admissible-cover identification uses \cite{HarrisMumford,AbramovichCortiVistoli,Wewers}. \\
+(vi) & Machine + prose & \path{computations/core/m23_recursive_pullback_certificate.py} certifies the set-stabilizer data; \cref{thm:canonical-ten-pullback,lem:ten-state-arithmetic-stability,thm:comparison-morphism-final} prove the base change, arithmetic descent, and quotient descent. \\
+(vii)--(ix) & Machine + prose & \path{computations/core/m23_fixed_dual_fiber_certificate.py}, \path{computations/core/m23_dual_two_fives_certificate.cpp}, \path{computations/core/m23_dual_two_fives_projector.py}, \path{computations/core/m23_ten_width11_completion_certificate.cpp}, and \path{computations/arithmetic/code/verify_m23_width11_corner_descent.py} certify the finite-algebra, ten-state, native-return, width-$11$ and corner-descent data; the article supplies the quotient and admissible-cover interpretations. \\
+(x)--(xii) & Machine + prose & \path{computations/core/m23_six_bridge_certificate.py} and \path{computations/core/m23_collision_tail_certificate.py} certify the finite words, factorizations, and passports; the article proves the corresponding clutching interpretation. \\
+(xiii)--(xv) & Machine + prose & \path{computations/core/m23_arithmetic_stabilization_certificate.py} and \path{computations/core/m23_five_pair_tail_certificate.py} certify the refinement, multiplier, factorization, and tail data; the associated fusion and stabilization are proved in the text. \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+The master replay compares selected regenerated files with their recorded counterparts and runs additional internal consistency checks. Optional tools run when available. Set \texttt{STRICT=1} to require all three optional layers.  Three further layers use other languages: \path{computations/rust/} recomputes the class sizes, factorization counts, fixed-$5A$ search, and both braid components; \path{computations/lean/} checks selected genus, degree, and polynomial identities in the Lean kernel; and \path{computations/gap/} checks the class-structure counts $98$, $138$ and $2688$, and the count $127{,}200$ of triples in $2A\times2A\times3A$ with product a fixed $5A$ element, of which $14{,}700$ are transitive, against the ATLAS character table, the ATLAS class of every printed element, and the groups $A_{980}$ and $S_{980}$.
+The accompanying code includes verifiers, recorded outputs, and coefficient files.  The folder \path{computations/core/} reconstructs the $980$-state ordered class, exhausts the $14{,}402{,}025$ fixed-$5A$ pair search, reconstructs the $11{,}760$ all-orderings orbit and degree-$2940$ reduced $j$-line, enumerates the complete $21{,}456$ five-branch component and its clutching boundaries, expands the $46$- and $72$-equation systems, and verifies the six- and ten-branch refinement certificates.
+
+The arithmetic stabilization source \path{computations/core/m23_arithmetic_stabilization_certificate.py} verifies the $h$-equivariant refinement, target-component word, $D_{10}<F_{20}$ marking packet, multiplier-$2$ lifts, and order-$3$ pair-swap inversion.  The source \path{computations/core/m23_dual_two_fives_certificate.cpp} reconstructs the selected ten-state cell and canonical five phase pairs; \path{computations/core/m23_dual_two_fives_projector.py} verifies the rank-five projectors, multiplier action, pairing quotient, and $\beta_{10}$ model.  The source \path{computations/core/m23_ten_width11_completion_certificate.cpp} reconstructs the same $21{,}456$-state component and verifies the native return $\kappa_{\mathrm{ret}}q_1\kappa_{\mathrm{ret}}=q_1^{-1}$, the dihedral order-$10$ action, all $264$ width-$11$ cusps, the four degree-$66$ genus-zero components, and the component-pairing involution $\kappa_{11}$.  The subfolder \path{computations/core/width11_boundary_resolution/} holds a second width-$11$ verifier whose recorded output reproduces the four degree-$66$ passports, genus calculations, and inverse-return component pairing.  The source \path{computations/core/m23_recursive_pullback_certificate.py} verifies the order-$92{,}897{,}280$ mixed-boundary group, the central deck involution, the $126$-subset orbit, the transitive ten-state stabilizer action, exact agreement with the canonical $\kappa_{\mathrm{pair}}$-pairing, the induced $S_5$ quotient, and the genera $4$, $59$, and $27$.  The source \path{computations/core/m23_comparison_morphism_certificate.py} verifies the finite hypotheses used by \cref{thm:comparison-morphism-final}: the global quotient source $\overline Q_H$, genus $27$, the central-involution equivariance data, finite quotient descent, and the separate genus-zero $1^5,5,5$ cyclic carrier represented by $\beta_5$.  The source \path{computations/core/m23_raw_dickson_separation_certificate.cpp} verifies five $21{,}456$-state orbits for the raw pure simultaneous-collision subgroup.
+
+The folder \path{computations/arithmetic/} contains the real-boundary verifier, the degree-$27$ target-algebra checks, the reduced $j$-line arithmetic data, boundary and transport checks, and the universal coefficient-model data.  The descent certificate \path{computations/check_descent.py} tests the incidence projections of \cref{lem:ten-state-arithmetic-stability} under every generator of $C_2^9\rtimes S_9$.  The GAP program \path{computations/gap/m23_incidence.g} constructs both sets of incidence permutations from the restricted generators and checks the five inverting involutions independently. The Lean genus file checks the numerical identities for both bases. The root script \path{RUN_ALL_CERTIFICATES.sh} runs the full verification suite.
+
+The two three-point continuation checks also use \path{computations/arithmetic/code/certified_loops.py}, and \path{computations/arithmetic/code/test_continuation.py} holds their rejection tests.  The program \path{computations/arithmetic/harmonic/exclusion/independent_logs.py} recomputes the $41$ values of $\log|J|$ in separate multiprecision software. The program \path{computations/arithmetic/code/check_cusp_actions.py} independently enumerates the width-one relabelings from the exported permutations by extending a single letter image on each transitive orbit.
+
+The file \path{computations/arithmetic/code/verify_node_gluing.py} enumerates the relative rotations at both nodes, checks faithfulness on each large orbit and tests the quartic action. Its output is compared with \path{computations/arithmetic/results/node_gluing.json}.
+
+\paragraph{Data and code availability.} Zenodo record \texttt{10.5281/zenodo.25380479} is the reference deposit for this project. The accompanying archive contains the source, programs, recorded outputs and replay script for this revision.  The first version is Zenodo record \texttt{10.5281/zenodo.22010546}.
+
+\section{Conclusion}
+\small
+
+The ordered $(2A,2A,3A,5A)$ Nielsen class contains exactly $980$ generating states and gives a genus-$119$ cross-ratio Hurwitz curve.  The full all-orderings construction produces a degree-$2940$, genus-$43$ reduced $j$-line cover with $406$ cusps.  The colored $(2A^4,3A)$ component contains $21{,}456$ states, and all six equal-$2A$ width-five collision divisors return the complete $980$-state four-branch component by admissible-cover clutching and equal-class braid symmetry.
+
+The real-boundary verification gives eight individual $\Q$-rational points on the compactified ordered curve.  The curve has genus $119$, so $C(\Q)$ is finite; the cross-ratio cover has geometric monodromy $A_{980}$ and arithmetic monodromy $S_{980}$, so, outside a thin set, every rational interior fiber is a degree-$980$ field whose normal closure has Galois group $S_{980}$.  Every cover has a distinguished rational triple point over its $3A$ value and a distinguished rational quintuple point over its $5A$ value, with simple-point discriminant square classes $-3$ and $5$; these give each cover one canonical model, and each interior fiber algebra is the algebra of its $980$ canonical coefficient vectors.  The width-one boundary divisors are $\Spec\Q(\sqrt{-15})$ over $\lambda=1$ and $\lambda=\infty$ and six points over $\Q(i,\sqrt5)$ over $\lambda=0$; through the local charts they exclude rational points over a set of rational parameters of density one.  The fiber over $\lambda=2$ carries a free involution, and the harmonic fibers over $\lambda=2,-1,1/2$ carry no rational point.  At the boundary, the order-fifteen collision has an exact central cover over a totally imaginary field of degree ten, and the four width-$11$ components are projective lines over the two quadratic extensions $\Q(\sqrt{-11},\sqrt{-11\pm4\sqrt{-11}})$.
+
+The explicit $(2A,23A,23B)$ triple admits a five-branch refinement of type $(2A,3A^4)$.  The class $(2A^3,3A^3)$ forms a common six-branch refinement between that component and the $(2A^4,3A)$ component.  The rational maps $\alpha_6,\alpha_4,\beta_6,\beta_3,\beta_2$ realize the corresponding local admissible tails over $\Q$.  At the all-involution level, a $29{,}005$-move braid identifies a $2A^{10}$ refinement of the target seed with a refinement contracting to the explicit three-point triple, while a branch-cycle-equivariant ten-involution refinement fuses by five pairs into the verified target component.  The local factorization orbit decompositions are $1344+896+224+224$ and $84+14$, and the five local genus contributions sum to the source genus $18$.
+
+The stabilization carries a certified $D_{10}<F_{20}$ marking: conjugation by $x$ multiplies the five cyclic positions of the markings by $2$, a generator of $(\mathbb Z/5\mathbb Z)^\times$, as the multiplier $X$ does on the ten-state cell, while exchanging the pair whose product is the $3A$ entry inverts that entry.  The reduced $j=1728$ computation is fixed-point-free of type $2^{1470}$; the finite marking calculation keeps the ordering.  The degree-ten carrier $\beta_{10}=\beta_5\circ s$, $s(t)=t^2$, binds the two lines $t$ and $-t$ at the seam $t=0$, and its iterates repeat that binding as Belyi maps of degree $10^n$ over $\Q$, branched only over $\{0,1,\infty\}$.
+
+The degree-five cyclic cover has zero-fiber algebra $A_5=\Q[x]/(x^5-1)\simeq\Q\times\Q(\zeta_5)$.  Inversion fixes exactly the $\Q$-factor.  The primitive central idempotent $e_{\mathrm{fix}}=(1+x+x^2+x^3+x^4)/5$ selects that factor and has multiplication rank and trace one.  On the complementary cyclotomic factor, inversion has fixed field $K=\Q(\sqrt5)$ and gives the degree-two \'etale extension $\Q(\zeta_5)/K$.  After base change to $K$, the invariant algebra splits as $A_5^{\jmath}\otimes_{\Q}K\simeq K[N]/(N^3-N)$ with $e_0=1-N^2$ and $e_\pm=(N^2\pm N)/2$.  The nontrivial element of $\Gal(K/\Q)$ fixes $e_0$ and exchanges $e_+$ with $e_-$.  Thus, the rational fixed channel and the two conjugate split channels form one exact finite \'etale fixed/dual decomposition.
+
+For the ten-involution symmetry, every refined entry is an involution, so $R^\vee=hRh^{-1}$, $U^\vee=hUh^{-1}$, and $P^\vee=hPh^{-1}$.  Each representative and its dual therefore define the same inner Nielsen point, while the representative-level identity $h\sigma_h(h)=1$ remains exact.  The rigidified pair-clutching morphism attaches the five explicit rational tails, central-core stabilization recovers the fused five-branch cover, and balanced twisted-cover deformation theory gives an \'etale-local simultaneous smoothing of the five nodes.
+
+
+The mixed-boundary calculation geometrizes the ten-state cell after the canonical set-stabilizer base change and supplies the quotient comparison morphism $\mathfrak B_H$ by finite descent.  The mixed-boundary monodromy group has order $92{,}897{,}280$, the orbit of $\Delta_{10}$ has size $126$, and the set stabilizer acts transitively on the ten states.  The unique central deck involution restricts to the phase pairing $\kappa_{\mathrm{pair}}$, producing the connected degree-$10$ pullback and its genus-$27$ degree-$5$ quotient.  On the same ten states, the native return $\kappa_{\mathrm{ret}}(n,p)=(1-n,p+1)$ satisfies $\kappa_{\mathrm{ret}}q_1\kappa_{\mathrm{ret}}=q_1^{-1}$ and gives a dihedral group of order $10$.  The colored width-$11$ mixed-boundary locus consists of $264$ cusps in four degree-$66$, genus-zero components, paired by $\kappa_{11}$ as $0\leftrightarrow2$ and $1\leftrightarrow3$.  These results, together with the full six-direction width-five clutching and the six- and ten-branch refinement diagrams, give a single exact description of the positive-dimensional $M_{23}$ Hurwitz geometry connected to the explicit three-point construction.
+
+\normalsize
+
+\section*{Acknowledgments}
+The authors thank Xiaoyu Huang, Blake Jackson, Kyu-Hwan Lee, Bjorn Poonen, Rachel Pries, and Shaowu Zhang for their encouragement to publish.
+
+\noindent\textit{Contact:} \texttt{research@spencerharknessbromberg.dad}
+
+\begin{thebibliography}{99}
+\scriptsize
+\setlength{\itemsep}{0.02em}
+\setlength{\parsep}{0pt}
+
+\bibitem{Atlas}
+J.~H. Conway, R.~T. Curtis, S.~P. Norton, R.~A. Parker, and R.~A. Wilson,
+\emph{Atlas of Finite Groups}, Clarendon Press, Oxford, 1985.
+
+\bibitem{FriedVolklein}
+M.~D. Fried and H. V\"olklein,
+The inverse Galois problem and rational points on moduli spaces,
+\emph{Math. Ann.} \textbf{290} (1991), 771--800.
+
+\bibitem{Haefner}
+F. H\"afner,
+Braid orbits and the Mathieu group $M_{23}$ as Galois group,
+\emph{arXiv:2202.08222}, 2022.
+
+\bibitem{HuangEtAl}
+X. Huang, B. Jackson, K.-H. Lee, B. Poonen, R. Pries, and S. Zhang,
+The Mathieu group $M_{23}$ is a Galois group over $\Q$,
+\emph{arXiv:2608.08538}, 2026.
+
+\bibitem{AbramovichCortiVistoli}
+D.~Abramovich, A.~Corti, and A.~Vistoli,
+Twisted bundles and admissible covers,
+\emph{Comm. Algebra} \textbf{31} (2003), 3547--3618.
+
+\bibitem{HarrisMumford}
+J.~Harris and D.~Mumford,
+On the Kodaira dimension of the moduli space of curves,
+\emph{Invent. Math.} \textbf{67} (1982), 23--86.
+
+\bibitem{Koenig}
+J.~K\"onig,
+\emph{The inverse Galois problem and explicit computation of families of covers of $\mathbb P^1_{\mathbb C}$ with prescribed ramification},
+Ph.D. thesis, Universit\"at W\"urzburg, 2014.
+
+\bibitem{MalleMatzat}
+G.~Malle and B.~H. Matzat,
+\emph{Inverse Galois Theory}, Springer Monographs in Mathematics,
+Springer, Berlin--Heidelberg, 1999.
+
+\bibitem{Seguin}
+B.~Seguin,
+Fields of definition of components of Hurwitz spaces,
+\emph{Ann. Sc. Norm. Super. Pisa Cl. Sci.} (2025),
+DOI: 10.2422/2036-2145.202310\_013.
+
+\bibitem{Faltings}
+G.~Faltings,
+Endlichkeitss\"atze f\"ur abelsche Variet\"aten \"uber Zahlk\"orpern,
+\emph{Invent. Math.} \textbf{73} (1983), 349--366.
+
+\bibitem{Serre}
+J.-P.~Serre,
+\emph{Topics in Galois Theory}, Research Notes in Mathematics~1, Jones and Bartlett, Boston, 1992.
+
+\bibitem{Beckmann}
+S.~Beckmann,
+Ramified primes in the field of moduli of branched coverings of curves,
+\emph{J. Algebra} \textbf{125} (1989), 236--255.
+
+\bibitem{Canny}
+J.~F.~Canny,
+Generalised characteristic polynomials,
+\emph{J. Symbolic Comput.} \textbf{9} (1990), 241--250.
+
+\bibitem{Duren}
+P.~L.~Duren,
+\emph{Univalent Functions}, Grundlehren der mathematischen Wissenschaften~259, Springer, New York, 1983.
+
+\bibitem{Fried}
+M.~D.~Fried,
+Fields of definition of function fields and Hurwitz families---groups as Galois groups,
+\emph{Comm. Algebra} \textbf{5} (1977), 17--82.
+
+\bibitem{Johansson}
+F.~Johansson,
+Arb: efficient arbitrary-precision midpoint-radius interval arithmetic,
+\emph{IEEE Trans. Comput.} \textbf{66} (2017), 1281--1292.
+
+\bibitem{JonesCycle}
+G.~A.~Jones,
+Primitive permutation groups containing a cycle,
+\emph{Bull. Aust. Math. Soc.} \textbf{89} (2014), 159--165.
+
+\bibitem{Klein}
+F.~Klein,
+\emph{Vorlesungen \"uber das Ikosaeder und die Aufl\"osung der Gleichungen vom f\"unften Grade}, Teubner, Leipzig, 1884.
+
+\bibitem{LLL}
+A.~K.~Lenstra, H.~W.~Lenstra, Jr., and L.~Lov\'asz,
+Factoring polynomials with rational coefficients,
+\emph{Math. Ann.} \textbf{261} (1982), 515--534.
+
+\bibitem{Wirsing}
+E.~Wirsing,
+Das asymptotische Verhalten von Summen \"uber multiplikative Funktionen,
+\emph{Math. Ann.} \textbf{143} (1961), 75--102.
+
+\bibitem{WewersBad}
+S.~Wewers,
+Three point covers with bad reduction,
+\emph{J. Amer. Math. Soc.} \textbf{16} (2003), 991--1032.
+
+\bibitem{Tetragonal}
+S.~H.~Bromberg and A.~X.~Bromberg,
+\emph{Exact Tetragonal Coordinates for the Genus-$4$ $M_{23}$ Quotient: Symmetric Principal Parts, Exact Arithmetic Closure, and the Seven-Band Support Law},
+Zenodo, 2026, DOI: \href{https://doi.org/10.5281/zenodo.25332095}{10.5281/zenodo.25332095}.
+
+\bibitem{Deligne}
+P.~Deligne,
+Le groupe fondamental de la droite projective moins trois points,
+in \emph{Galois Groups over $\Q$} (Berkeley, 1987), Math. Sci. Res. Inst. Publ.~16, Springer, New York, 1989, 79--297.
+
+\bibitem{GrothendieckMurre}
+A.~Grothendieck and J.~P.~Murre,
+\emph{The Tame Fundamental Group of a Formal Neighbourhood of a Divisor with Normal Crossings on a Scheme},
+Lecture Notes in Math.~208, Springer, Berlin, 1971.
+
+\bibitem{StacksPushout}
+The Stacks Project Authors, \emph{The Stacks Project},
+Pushouts and fundamental groups,
+\href{https://stacks.math.columbia.edu/tag/0EK4}{Lemma~58.18.1, Tag 0EK4}.
+
+\bibitem{Wewers99}
+S.~Wewers,
+Deformation of tame admissible covers of curves,
+in \emph{Aspects of Galois Theory} (Gainesville, 1996), London Math. Soc. Lecture Note Ser.~256, Cambridge Univ. Press, 1999, 239--282.
+
+\bibitem{Wewers}
+S. Wewers,
+\emph{Construction of Hurwitz Spaces}, Ph.D. thesis, Universit\"at Essen, 1998.
+
+\bibitem{AdrianovVatuzov}
+N.~M. Adrianov and A.~M. Vatuzov,
+Belyi functions of the special weighted trees of $(2,3)$-type,
+\emph{Fundam. Prikl. Mat.} \textbf{25} (2024), no.~2, 17--39; arXiv:2401.00183.
+
+\end{thebibliography}
+
+\end{document}

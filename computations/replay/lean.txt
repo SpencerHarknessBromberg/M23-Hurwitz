@@ -1,0 +1,6 @@
+✔ [2/7] Built M23.Cell
+✔ [3/7] Built M23.Genus
+✔ [4/7] Built M23.Poly
+✔ [5/7] Built M23.Perm
+✔ [6/7] Built M23
+Build completed successfully.

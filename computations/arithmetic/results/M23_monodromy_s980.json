@@ -1,0 +1,16 @@
+{
+  "arithmetic_monodromy": "S_980",
+  "complex_conjugation_odd": true,
+  "degree": 980,
+  "geometric_generators_even": [
+    true,
+    true,
+    true
+  ],
+  "geometric_monodromy": "A_980",
+  "jordan_prime": 17,
+  "jordan_prime_cycle_word": "001",
+  "pass": true,
+  "primitive": true,
+  "transitive": true
+}

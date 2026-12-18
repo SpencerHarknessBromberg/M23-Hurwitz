@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath}
+\usepackage[margin=1in]{geometry}
+\newcommand{\Q}{\mathbf Q}
+\title{The two orientations and the smooth fibre at 2}
+\author{}\date{}
+\begin{document}
+\maketitle
+\noindent
+We consider the ordered degree-23 component of the seed in
+Theorem 2.1 of the article. In the target coordinate used
+here the fibres at $0,1,2,\infty$ have orders $2,3,2,5$.
+The shift $F\mapsto F-1$ places the two involution values at
+$-1,1$. We use the manuscript's component census and
+$N_{S_{23}}(M_{23})=M_{23}$. The following results address
+the proposed transport of the degree-five and degree-fifteen
+bridge. They do not decide existence of a rational point at 2.
+
+\paragraph{Theorem 1 (the attachment is not a path-independent pair).}
+Continuing the two unramified branches at 1 to a smooth reference
+fibre and then taking all common loop continuations gives every
+ordered pair of distinct sheets. In particular there is no
+monodromy-equivariant pairing of the 980 sheets extending this
+choice, nor a nonconstant two-valued label on them preserved up
+to simultaneous exchange.
+
+\paragraph{Proof.}
+On a tuple in real target order use the Hurwitz move
+$(g,h)\mapsto(ghg^{-1},g)$ on consecutive entries. The squares
+on slots $(1,2)$ and $(2,3)$ give permutations $A,B$ on the
+simultaneous-conjugacy classes. The second square has two fixed
+classes, numbered 144 and 891 in the included enumeration.
+They are the two width-one germs. Rooting at each possible source
+sheet and retaining the lexicographically least breadth-first
+tuple removes the arbitrary source labels. Starting at $(144,891)$
+the verifier applies $(A,A)$ and $(B,B)$ until no new pair
+is found. It visits $959420=980\cdot979$ pairs. These moves are
+permutations, so the forward closure is the orbit. This also follows
+from the manuscript's geometric group $A_{980}$.
+
+In particular one can hold the first label fixed and send the
+second to any other sheet. A pairing cannot have this property.
+Equality of two labels in a proposed two-colouring would be
+invariant under all simultaneous continuations, so would hold on
+all distinct pairs or none. The latter is impossible for two
+colours. This argument only excludes a global transport rule.
+The arithmetic action at a fixed specialization can be smaller.
+It does not follow that a rational sheet is impossible. In
+particular one must not identify the cusp pair with the 15 pairs
+of the target symmetry at 2.
+
+\paragraph{Theorem 2 (the radical as a product of signs).}
+Suppose a rational point exists on this ordered component over 2.
+At the order-three fibre there is a canonical rational triple
+point and at infinity a canonical rational quintuple point.
+The remaining five triple points and the five unramified points
+over 1 both have discriminant class $-3$. The remaining three
+quintuple points and the three simple poles both have discriminant
+class $5$. The latter two triples admit a unique matching equivariant
+for the full inertia normalizer. In particular the product of the
+two orientation characters cuts out $\Q(\sqrt{-15})$.
+
+\paragraph{Proof.}
+Since the group acts doubly transitively its sheet centralizer
+is trivial. A rational moduli point therefore has unique descent
+isomorphisms satisfying the cocycle condition. On the descended
+cover the arithmetic monodromy normalizes the geometric group
+and hence equals it. At a rational branch value choose a point
+above it on the Galois closure. The decomposition action on
+the inertia cycles is through $N_G(\langle g\rangle)$, where
+$G=M_{23}$. Indeed the points in the original fibre are precisely
+the orbits of inertia on the natural sheets. In local coordinates
+a generator acts on an $e$th root of a uniformizer by multiplication
+by $\zeta_e$. Conjugating multiplies its exponent by the cyclotomic
+character modulo $e$ (or its inverse, immaterial to the sign).
+
+The following finite checks use the seed generators of orders
+three and five. The two image columns are orders on singleton
+cycles and on nontrivial cycles, respectively.
+\[
+\begin{array}{c|rr|rr|c}
+ e&|C_G(g)|&|N_G(\langle g\rangle)|&\text{single}&\text{multiple}
+ &\text{multiple orbits}\\\hline
+ 3&180&360&120&120&1+5\\
+ 5&15&60&6&6&1+3
+\end{array}
+\]
+The centralizer generators are even on both sets of cycles.
+A verified element conjugating $g$ to $g^2$ is odd on each.
+Together these generate the normalizer since 2 generates
+$(\mathbf Z/e)^\times$ in both cases. For $e=5$ testing the six
+bijections of the triples leaves one intertwiner. The singleton
+orbits among the multiple cycles give the two asserted rational
+points, extending the centralizer calculation of Proposition 3.23.
+In particular the genus-zero source is a rational line.
+
+The sign in each action is the quadratic character of the
+cyclotomic exponent. For $e=3$ its field is $\Q(\zeta_3)$,
+and for $e=5$ it is the real quadratic subfield generated by
+$\zeta_5+\zeta_5^{-1}$. These give $-3$ and $5$, respectively.
+The Vandermonde product transforms by this sign and its square
+gives the discriminant. Their product character thus has square
+class $-15$. This is an equality of characters under the rational
+point hypothesis. It does not mark an individual bridge on the
+smooth source. A rational polynomial can have nonsquare
+discriminant. In fact all 30 real sheets pass the real sign check:
+three of the five simple points and four of the six triple points
+over 1 are real, as are all seven points over infinity. The
+nonreal pair over 1 is compatible with rational coefficients.
+
+\paragraph{Theorem 3 (a reconstruction using at most 15 parameters).}
+On the real fibre there is a canonical coordinate in which
+rationality of the class is equivalent to rationality of just
+three monic polynomials $C,Q,U$ of degrees $5,3,8$, subject to
+the normalization below. The other factors have a unique linear
+reconstruction followed by polynomial gcds. This holds at every
+valid solution, with no generic rank hypothesis.
+
+\paragraph{Proof.}
+Put the distinguished triple point at zero and the distinguished
+quintuple point at infinity. They are intrinsic even over the
+algebraic closure by the normalizer calculation. Only scaling
+remains. Let $Q=x^3+q_2x^2+q_1x+q_0$ cut out the three
+remaining quintuple points. They are distinct, real and nonzero.
+Under $x\mapsto ax$ the coefficients acquire factors
+$a,a^2,a^3$, respectively. If $q_2\ne0$ choose $a=1/q_2$.
+Otherwise $q_1$ is minus half the sum of the squared roots and
+is nonzero, so choose $a=q_1/q_0$. These conventions respectively
+give $q_2=1$ or $q_2=0,\ q_1=q_0\ne0$. Each is unique and
+uses rational operations.
+
+Write the centred map as
+\[
+ F-1=\frac{N}{D}=\frac{(xC)^3 A_5}{Q^5 B_3},
+\]
+where the subscripts here are degrees, $A_5$ is monic and
+$B_3$ includes the denominator scalar. Let $U$ be the monic
+degree-eight factor of double points over zero. The data are
+the five coefficients of $C$, at most two of $Q$ and eight of
+$U$. With the usual disjointness and separability conditions put
+\[
+ H=(xC)^3(Q^5)^{-1}\pmod{U^2}.
+\]
+Then $HA_5+B_3=0$ modulo $U^2$. The coefficients of degrees
+4 through 15 in the remainders of $x^i H$ for $0\le i\le5$
+give a $12\times6$ homogeneous matrix for $A_5$. The negative
+low remainder supplies $B_3$.
+
+For any second solution $(A',B')$ with the same degree bounds,
+$U^2$ divides $A_5 B'-A'B_3$. The latter has degree at most
+eight, strictly below sixteen, so vanishes identically.
+Coprimality and the full degrees force a common scalar.
+Thus the matrix has rank exactly five at every valid solution.
+Monicity removes the scalar. Finally $(N+D)/U^2$ gives the
+simple part over zero, and $\gcd(N-D,(N-D)')$ gives the other
+degree-eight double factor up to scale. This proves sufficiency
+of rational input data on the component. Necessity follows
+from uniqueness of the coordinate and the intrinsic divisors.
+
+\paragraph{Necessary conditions.}
+A rational point gives a normalized rational triple with the
+required rank, exact fibre shapes, disjointness, and $M_{23}$
+monodromy, and the discriminants of $C,A_5,Q,B_3$
+are $-3,-3,5,5$ times rational squares, respectively.
+The supplied code tests candidates; its synthetic controls
+verify the linear step. The harmonic-fibre certificate in the
+exclusion folder decides the 15 real pairs.
+\end{document}

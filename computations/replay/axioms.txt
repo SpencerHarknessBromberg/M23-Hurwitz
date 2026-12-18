@@ -1,0 +1,45 @@
+'M23.Cell.kpair_free_involution' depends on axioms: [propext]
+'M23.Cell.kpair_commutes_q1' depends on axioms: [propext]
+'M23.Cell.kret_free_involution' depends on axioms: [propext]
+'M23.Cell.kret_inverts_q1' depends on axioms: [propext]
+'M23.Cell.kpair_kret_commute' depends on axioms: [propext]
+'M23.Cell.multiplier' depends on axioms: [propext]
+'M23.Cell.multiplier_order_four' depends on axioms: [propext]
+'M23.Cell.q1_order_five' depends on axioms: [propext]
+'M23.Cell.cell_size_ten' does not depend on any axioms
+'M23.Cell.rooted_cycles' depends on axioms: [propext]
+'M23.Genus.source_genera' does not depend on any axioms
+'M23.Genus.ordered_curve_genus_119' does not depend on any axioms
+'M23.Genus.index_one' does not depend on any axioms
+'M23.Genus.reduced_jline' does not depend on any axioms
+'M23.Genus.five_branch_histograms' does not depend on any axioms
+'M23.Genus.mixed_boundary' does not depend on any axioms
+'M23.Genus.width_eleven' does not depend on any axioms
+'M23.Genus.pullback' does not depend on any axioms
+'M23.Genus.tails' does not depend on any axioms
+'M23.Genus.dual_graphs' does not depend on any axioms
+'M23.Genus.beta_covers' does not depend on any axioms
+'M23.Genus.group_orders' does not depend on any axioms
+'M23.Genus.units_mod_30' depends on axioms: [propext]
+'M23.Genus.ordered_incidence' does not depend on any axioms
+'M23.Genus.descent_counts' does not depend on any axioms
+'M23.Genus.local_counts' does not depend on any axioms
+'M23.Perm.four_branch_product_one' does not depend on any axioms
+'M23.Perm.four_branch_types' does not depend on any axioms
+'M23.Perm.published_triple_product_one_right' does not depend on any axioms
+'M23.Perm.refinement_left' does not depend on any axioms
+'M23.Perm.refinement_right' does not depend on any axioms
+'M23.Perm.refinement_types' does not depend on any axioms
+'M23.Perm.h_relations' does not depend on any axioms
+'M23.Perm.h_exchanges' does not depend on any axioms
+'M23.Poly.alpha6_identity' does not depend on any axioms
+'M23.Poly.alpha4_identity' does not depend on any axioms
+'M23.Poly.alpha4_corrected_fiber_over_one' does not depend on any axioms
+'M23.Poly.beta6_identity' does not depend on any axioms
+'M23.Poly.beta3_identities' does not depend on any axioms
+'M23.Poly.nu4_identity' does not depend on any axioms
+'M23.Poly.beta10_is_beta5_of_square' does not depend on any axioms
+'M23.Poly.beta10_derivative_coefficients' does not depend on any axioms
+'M23.Poly.beta10_derivative_factored' does not depend on any axioms
+'M23.Poly.b27_factorization' does not depend on any axioms
+'M23.Poly.invariant_cubic' does not depend on any axioms

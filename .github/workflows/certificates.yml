@@ -1,0 +1,19 @@
+# (c) 2026 Spencer Harkness Bromberg and Alexander Xavier Bromberg. Licensed under PolyForm Noncommercial 1.0.0.
+# Provided as is, without warranty of any kind; the authors accept no liability for any use.
+name: certificates
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  certificates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y gap
+      - run: python -m pip install sympy python-flint
+      - run: bash RUN_ALL_CERTIFICATES.sh

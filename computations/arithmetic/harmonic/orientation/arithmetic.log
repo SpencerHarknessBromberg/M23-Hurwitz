@@ -1,0 +1,5 @@
+inertia 3 centralizer 180 normalizer 360 {1: {'image': 120, 'orbits': [[0, 1, 2, 3, 4]]}, 3: {'image': 120, 'orbits': [[0, 1, 2, 3, 5], [4]]}}
+inertia 5 centralizer 15 normalizer 60 {1: {'image': 6, 'orbits': [[0, 1, 2]]}, 5: {'image': 6, 'orbits': [[0, 2, 3], [1]]}, 'match': (3, 0, 2)}
+real 30 [Counter({5: 46, 4: 41, 7: 38, 2: 21, 3: 16, 11: 12, 8: 12, 1: 2}), Counter({5: 46, 4: 41, 7: 38, 2: 21, 3: 16, 11: 12, 8: 12, 1: 2})]
+orbit of ordered cusp labels 959420
+real profile checks 30

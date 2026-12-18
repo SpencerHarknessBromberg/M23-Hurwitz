@@ -1,0 +1,149 @@
+% Standalone proof. Needs amsmath and geometry.
+\documentclass[11pt]{article}
+\usepackage{amsmath}
+\usepackage[margin=1in]{geometry}
+\title{The radical in the degree-five and degree-fifteen components}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+We work at the width-one pair over $a=1$ in the ordered
+$(2A,2A,3A,5A)$ component of $M_{23}$. Use the right target coordinate
+$X=1/(1-z_{\rm target})$, with the order-five value at zero, the
+involution at one, and the node at infinity. The numbering below
+is local to the supplied computation.
+
+\paragraph{Theorem.}
+The two unmarked right components of degrees five and fifteen
+have simultaneous rational models
+\[
+ F(z)=\frac{-55296z^5}{625(z-1)^3(27z^2+5)},\qquad
+ F_{15}(z)=F(T(z)),\qquad
+ T(z)=\frac{15z-27z^3}{5-81z^2}.
+\]
+Let $s^2=-5/27$. In these models the two ends of the unique
+quartic bridge meet the degree-five and degree-fifteen components
+at $(s,-s)$ or $(-s,s)$ respectively. In particular the unordered
+relation descends to $\mathbf{Q}$. The individual marked cusp has
+residue field $\mathbf{Q}(\sqrt{-15})$. Thus the two signs do not
+cancel in the marked gluing.
+
+\paragraph{Proof of the rational models.}
+Take $8b^2+11b+8=0$, put $c(b)=(600b-775)/64$, and write
+\[
+ f_b(t)=\frac{(t-1)^5}{c(b)t(t-b)^3}.
+\]
+The two roots are $(-11\pm3\sqrt{-15})/16$. Their product is one.
+The relation $c(1/b)=b^3c(b)$ gives
+$f_{1/b}(1/t)=f_b(t)$. Define
+\[
+ r=\frac{b-1}{b+1},\qquad \phi_r(z)=\frac{1+rz}{1-rz}.
+\]
+Substitution gives $5r^2+27=0$, $b=\phi_r(1)$ and
+$\phi_{-r}(z)=1/\phi_r(z)$. Hence the conjugate changes of chart
+give exactly the same function. Explicitly,
+\[
+ f_b(\phi_r(z))=
+ \frac{4r^2(1-r)^3 z^5}
+ {c(b)(1-r^2z^2)(z-1)^3}=F(z).
+\]
+Expanding the sum and difference of $(1\pm rz)^3$ yields
+\[
+ \phi_r^{-1}(\phi_r(z)^3)=\frac{3z+r^2z^3}{1+3r^2z^2}=T(z).
+\]
+This proves $f_b(\phi_r(z)^3)=F(T(z))$ in the same chart.
+
+For a direct check, the numerator of $F-1$ with the displayed
+denominator is $-(11z-5)(81z^2-10z+25)^2$. Also
+\[
+ T'(z)=\frac{3(27z^2+5)^2}{(81z^2-5)^2},\qquad
+ T(z)-1=\frac{(3z+1)(9z^2-30z+5)}{81z^2-5}.
+\]
+The two critical points $\pm s=\pm1/r$ are fixed, each of local
+degree three. These are the two simple poles of $F$ and the two
+exceptional triple poles of $F_{15}$. The other three triple poles
+are $-1/3,(5\pm2\sqrt5)/3$. Their field differs from that of the
+exceptional pair. The partitions at $0,1,\infty$ are
+\[
+ (5,\ 2^2 1,\ 3 1^2),\qquad
+ (5^3,\ 2^6 1^3,\ 3^5).
+\]
+They exhaust the index sums $8$ and $28$. The spherical triangle
+group of type $(2,3,5)$ is $A_5$. Its actions here are transitive
+with stabilizers of orders twelve and four respectively. The
+subgroups of each type form a single conjugacy class: the former
+are point stabilizers and the latter Sylow two-subgroups.
+This identifies the unmarked maps with the two right components.
+
+\paragraph{Proof of the relative sign.}
+An equivariant projection of the fifteen sheets onto the five
+sheets is determined by a point fixed by the stabilizer $V_4$ of
+one sheet. This $V_4$ fixes just one point in the natural action
+on five letters. Hence there is exactly one projection. In our
+charts it is $T$. An equivariant map sends a node cycle onto
+its image cycle, so the projection identifies which exceptional
+node lies above each simple pole. The two right components have
+a common $A_5$ action, verified by the group order and projection
+in the accompanying finite calculation.
+
+Here are the details of that calculation. Use the printed seed of
+Theorem 2.1 of the article, moved to the real order
+$(0,1,a,\infty)$ by the middle Hurwitz move. On consecutive entries
+the move is $(g,h)\mapsto(ghg^{-1},g)$. Close under the squares
+of the first and second moves, identifying simultaneous relabelings.
+Rooting successively at every sheet and choosing the least
+breadth-first tuple is canonical because the action is transitive.
+There are 980 states. The square of the second move fixes precisely
+144 and 891. Exhaustiveness uses the ordered component census
+of Theorem 2.1.
+
+For a fixed tuple $(g_0,g_1,g_a,g_\infty)$ form the orbits of
+$(g_1,g_a)$ on the left and $(g_\infty,g_0)$ on the right.
+The cycles of $g_1g_a$ are the edges. The unique left orbit
+incident to both large right orbits has degree four. Write $B$
+for its singleton edge on the five, $E$ for its triple edge on
+the fifteen, and $L$ for the edge on the fifteen attached to a
+degree-three leaf. Let $p$ denote the sheet projection.
+\[
+\begin{array}{c|c|c|c|c|c}
+\text{cusp}& B&E&L&p(E)&p(L)\\\hline
+144&10&(4,8,5)&(6,12,7)&22&10\\
+891&13&(6,11,7)&(4,8,5)&22&13
+\end{array}
+\]
+To reproduce the table, try every possible image of the first
+sheet of the fifteen. Propagate it by the two right generators
+and check every generator edge. Exactly one assignment survives
+at each cusp. The full assignments are in the certificate.
+The image of $E$ is the other simple pole in both rows. Since
+$T$ fixes each exceptional point, the bridge has opposite signs.
+The coordinate-independent statement is $p(E)\ne B$.
+
+\paragraph{Proof of the field assertion.}
+The degree-five cover has no nonidentity automorphism over the
+target: it fixes the unique zero, the triple pole and the unique
+simple point over one, three distinct points. Consequently the
+identification with the rational model $F$ is unique. The bridge
+attachment is intrinsic: one simple pole meets that quartic and
+the other meets a degree-one component. Any Galois element fixing
+the marked cusp must fix the former point in the rational model.
+Its coordinate generates $\mathbf{Q}(\sqrt{-15})$ since
+$s=\pm\sqrt{-15}/9$. Conversely the width-one divisor is defined
+over $\mathbf{Q}$ by its rational boundary value and local degree,
+and has just two geometric points. Thus the residue field has
+degree at most two, proving equality. Equivalently the ordered
+bridge signs form the degree-two scheme
+\[
+ \operatorname{Spec}\mathbf{Q}[u,v]/(27u^2+5,\ u+v).
+\]
+Their sum is zero and their product is $5/27$. These symmetric
+quantities forget which attachment lies on the five. The marked
+tree remembers it. \hfill$\mathrm{QED}$
+
+\paragraph{Scope.}
+The assertion concerns the boundary. The distinguished bridge
+is a component of a singular source and need not survive smoothing
+as a distinguished structure on a smooth cover. This proof gives
+no exclusion or rationality certificate at $a=2$.
+\end{document}

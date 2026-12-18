@@ -1,0 +1,264 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath}
+\usepackage[margin=1in]{geometry}
+\newcommand{\QQ}{\mathbf Q}
+\newcommand{\HH}{\mathcal H}
+\title{Rational point exclusion on the three harmonic fibres\\of the degree-980 ordered component}
+\author{Spencer Harkness Bromberg and Alexander Xavier Bromberg}
+\date{}
+\begin{document}
+\maketitle
+
+\paragraph{Theorem.}
+Let $\HH$ be the ordered component defined by the permutation seed of
+Theorem 2.1 of the article, in the natural action of $M_{23}$.
+Use target values $0,a,1,\infty$ of classes $2A,2A,3A,5A$.
+Then
+\[
+ \HH_a(\QQ)=\emptyset\qquad \text{for } a=2,-1,1/2 .
+\]
+In particular none of the 15 real pairs at 2 gives rational canonical
+coefficients. There is no assumed height cutoff. The theorem concerns
+these fibres only.
+
+\paragraph{Method.}
+Take a projective invariant of the squarefree ramification divisors
+of orders three and five. Rationality forces a unit relation outside
+six primes. A determinant bound limits its exponents. We enclose
+the solutions, identify their monodromy and exclude all exponents
+in the proved range by exact lattice inequalities. The earlier
+quadratic orientation character by itself would not suffice.
+
+\section{A projective unit}
+Write $f=F-1$ for the centred degree-23 map. Let $C_*$ consist
+of the six triple points over $F=1$ and $Q_*$ of the four quintuple
+poles. Choose homogeneous vectors for the points. Write
+$[v,w]=\det(v,w)$ and $d(A)=\prod_{i<j}[a_i,a_j]^2$. Use
+\[
+ J=\frac{\left(\prod_{c\in C_*,\, q\in Q_*}[c,q]\right)^{15}}
+ {d(C_*)^6d(Q_*)^{15}}.
+\]
+The weights at each triple and quintuple point agree separately,
+since $4\cdot15=2\cdot5\cdot6$ and $6\cdot15=2\cdot3\cdot15$.
+The total bracket degrees also agree. Thus $J$ is independent
+of the lifts, numbering and projective source frame. It is nonzero.
+At a rational moduli point it is rational by Galois invariance.
+
+Put $S=\{2,3,5,7,11,23\}$, the primes dividing $10200960$.
+For $p\notin S$ the four marked values specialize distinctly.
+Apply prime-to-order good reduction to the geometric Galois closure
+over a complete discretely valued field with algebraically closed
+residue field, after finite extension. See Wewers [1], section 1.1.1,
+which applies to a general smooth stably marked base. The natural
+degree-23 quotient still has smooth reduction and distinct sections
+over the markings. Away from the sections the quotient is etale.
+At a section the strictly local tame power map, quotiented by a
+subgroup of its cyclic stabilizer, is again a power map. Distinct
+orbits of sections stay disjoint. The smooth genus-zero source
+with a section is a projective line over the local ring, after
+extension if necessary. Primitive integral lifts consequently
+have unit brackets. Invariance of $J$ proves that if it is rational,
+\[
+ |J|=\prod_{p\in S}p^{e_p},\qquad e_p\in\mathbf Z .
+\]
+No assertion about good reduction at the six primes is required.
+
+\section{The 15 parameters and an absolute height bound}
+Choose a triple point at $x=0$, a quintuple pole at infinity and
+one point over the first involution value in increasing real order
+at $x=1$. These auxiliary choices need not be rational.
+The four fibres contain 48 points, leaving 45 movable coordinates
+and a nonzero scalar $c$. Write
+\[
+ f=cP/D,\quad P=\prod_{F(y)=1}(x-y)^{e_y},\quad
+ D=\prod_{F(y)=\infty,\ y\ne\infty}(x-y)^{e_y}.
+\]
+The degrees are 23 and 18. For each point $x_i$ of the two
+involution fibres impose $P(x_i)-t_i bD(x_i)=0$ with
+$t_i=F(x_i)-1$ and $b=1/c$. At double points impose also the
+derivative in the argument. These $30+16=46$ polynomials have
+integer coefficients, degrees at most 23 and coefficient norms
+(sum of absolute values) below $2^{32}$ by expansion, using
+$|t_i|\le2$.
+
+For the reduced chart rescale $x$ to make the quadratic coefficient
+of the monic cubic $Q$ of the three finite quintuple poles one.
+The verifier checks that this coefficient can be inverted. Write
+$P=(xC)^3 A$, $bD=Q^5 B$, with $C,A$ monic quintics and $B$ cubic.
+Let $U$ be the monic octic of double points above the first
+involution value. Thus $C,Q,U$ use $5+2+8$ parameters.
+For its centred target value $t$, recover the remaining factors by
+\[
+ (xC)^3A-tQ^5B\equiv0\pmod{U^2}.
+\]
+Two solutions have cross difference $AB'-A'B$ divisible by $U^2$
+by coprimality, and of degree at most eight. Hence it vanishes.
+Coprimality and monicity give uniqueness. The verifier checks a
+nonzero nine-row minor and compatibility of reconstruction with
+the enclosed roots. We use the three-point frame for the height
+proof, so no arithmetic choice of distinguished cycle is needed.
+
+\paragraph{Lemma.}
+At each certified nonsingular solution, rationality of $J$ implies
+$|e_p|\le B_0=10^{92}$.
+
+\paragraph{Proof.}
+Write $J=L/M$ with lifts $(x,1)$ and $(1,0)$ at infinity.
+The six cross brackets at infinity contribute positive product.
+Both degrees are at most 270 since
+$18\cdot15=30\cdot6+6\cdot15$. The norms are at most $2^{270}$.
+Homogenize the source equations to degree 23 and $YM-L$ to
+degree 270 in $X_0,\ldots,X_{46}$, with $X_0$ homogenizing and
+$Y$ a coefficient. Index the invariant equation by zero.
+Deform each form $H_i$ by adding $uX_i^{d_i}$ of its own degree.
+Every monomial $m$ of degree 1283 has some divisor $X_i^{d_i}$
+because $46\cdot22+269<1283$. Choose the first such index.
+Make the row indexed by $m$ the coefficients of
+$(m/X_i^{d_i})(H_i+uX_i^{d_i})$ in this monomial basis.
+The matrix has size $h=\binom{1329}{46}<10^{88}$ and determinant
+with leading $u$-term $u^h$. A common projective zero makes the
+determinant zero by evaluation on the monomial vector.
+
+By the nonsingular Jacobian proved below, the 46 deformed source
+equations in $X_0=1$ have a local analytic solution through the
+given one. As $M\ne0$, the last equation determines $Y(u)$ with
+$Y(0)=J$. Divide the determinant by its lowest power of $u$
+with nonzero coefficient polynomial, then take the limit. The
+resulting nonzero integer polynomial vanishes at $J$. Its
+coefficient norm is at most $h!2^{300h}<2^{10^{92}}$, by the
+determinant expansion and entry norms. Remove any initial power
+of $Y$ and apply the rational root theorem. Both numerator and
+denominator in lowest terms are below $2^{10^{92}}$, proving
+the exponent bound.
+
+\section{Certified solutions and their identification}
+The files in \texttt{deep/} supply proposed centres. The original
+search used square tiles, a truncated differential for the logarithm
+of the source coordinate, and Newton refinement. Its accuracy is
+not assumed. The following a posteriori checks are in
+\texttt{certify.py}, \texttt{refine.py} and \texttt{track.py}.
+
+\paragraph{Existence and simplicity.}
+Take the dyadic midpoint $y$ after parsing the data at 5000 bits.
+Write $v_i=f(x_i)$. Use the equations
+$(v_i-t_i)/v_i(y)$ and, at double points,
+$g_i=\sum_j m_j/(x_i-x_j)$ with $m_j$ the signed orders
+of finite zeros and poles of $f$. Call this system $H$.
+As $f'=fg$, these are locally equivalent to the polynomial
+equations with an invertible row change at a zero and the
+invertible substitution $b=1/c$. The value rows of $H'$ are
+logarithmic derivative rows times $v_i/v_i(y)$. This factor
+is computed as $(1-b_i(y))/(1-b_i(x))$ for $b_i=1-t_i/v_i$.
+The rows for $g_i$ are differentiated directly.
+
+With $R$ the midpoint of an approximate inverse of the centre
+Jacobian, the verifier establishes
+\[
+ \|RH(y)\|_\infty<10^{-1200},\qquad
+ \|I-RH'(x)\|_\infty<10^{-50}.
+\]
+The latter estimate uses a larger box of component radii
+$10^{-110}$ and the sum of all entry magnitudes as an upper
+bound. Every required difference is separated from zero and
+the scalar is nonzero. Thus $x\mapsto x-RH(x)$ contracts the
+closed complex polydisc of radius $10^{-1100}$ into itself.
+The derivative estimate makes both $R$ and $H'$ invertible.
+The unique fixed point is an exact nonsingular solution.
+The required multiplicities account for each fibre and their
+index sum $44=2\cdot23-2$ exhausts ramification.
+All analytic inequalities use outward-rounded Arb/Acb balls.
+
+\paragraph{The real census.}
+In increasing real order the values of $F$ are $0,1,2,\infty$
+at 2 and $-1,0,1,\infty$ at $-1$. Starting from the given seed
+in the corresponding order, close under the squares of the first
+two adjacent Hurwitz moves $(g,h)\mapsto(ghg^{-1},g)$.
+These generate the pure four-point action modulo simultaneous
+conjugacy. Rooting at every letter and taking the least
+breadth-first relabeling tests that conjugacy on transitive tuples.
+If $p_i$ are the successive prefix products with $p_0=1$,
+reflection inverts the nested loops and gives entries
+$p_{i-1}p_i^{-1}$. Equivalently let $h_i$ be the maps from
+upper to lower sheets across the intervals, starting on the
+left with $h_0$ and setting $h_4=h_0$. Then the four entries
+are $h_{i-1}^{-1}h_i$ and $p_i=h_0^{-1}h_i$. Interchanging
+hemispheres inverts each transition, giving the stated formula
+up to conjugacy. The replay finds 980 classes per chamber and
+respectively 30 and 26 fixed classes. Every rational point must
+occur there. The result only requires the seed component. The
+separate exhaustion of the passport is manuscript Theorem 2.1.
+
+\paragraph{Validated transport.}
+Write $f=N/D_1$ in the rescaled chart with $N$ monic of degree
+23 and $D_1$ of degree 18. Use base points $\pm\mathrm i$ at 2
+and $-1\pm\mathrm i$ at $-1$ in the centred target. Join them
+to one rational point in each of the four intervals by straight
+segments. At each subdivision vertex $w$ the verifier checks
+23 disjoint boxes for the roots of $P_w=N-wD_1$. For an
+approximate root $z$ the nearest root is at distance at most
+$23|P_w(z)/P'_w(z)|$ by the logarithmic derivative identity.
+We use factor 24 and a positive allowance. Disjointness gives
+one root per box.
+
+For a step $a'\to b'$ put $d=|a'-b'|$ and take a positive lower
+bound $r$ on distance to the finite branch values from $a'$.
+Require $d<r/2$. Each inverse through a root $x$ is univalent
+and finite on that open disc, as infinity maps to infinity.
+The univalent growth theorem [2] gives the displacement bound
+\[
+ \frac{d}{(1-d/r)^2}\left|\frac{D_1(x)}{P'_{a'}(x)}\right|.
+\]
+The derivative denominator is the product of differences from
+the other 22 roots. For each starting box, all but one of the
+destination boxes must be proved too far away, and the assignments
+must form a bijection. Otherwise subdivide or fail. The four
+transitions so obtained give the exact tuple, checked against
+the assigned class for every representative.
+
+At 2 the target involution $F\mapsto2-F$ exchanges the equal
+labels. Composing with reflection reverses and inverts the
+three finite generators and inverts the last, up to simultaneous
+conjugacy. On real classes this is the holomorphic pairing.
+The code verifies the 15 free pairs. Both members have the
+same ramification sets defining $J$. At $-1$ all 26 classes
+are checked separately. Finally $F\mapsto(F+1)/2$ exchanges
+the equal labels and identifies the $-1$ and $1/2$ fibres
+over $\QQ$. The equal-slot braid preserves the component.
+The equivalence is reversible.
+
+\section{Exclusion without a search cutoff}
+Let $T=10^{930}$. For each solution enclose
+$\ell=(\log2,\log3,\log5,\log7,\log11,\log23,\log|J|)$.
+The verifier certifies integers $k_i$ satisfying
+$|T\ell_i-k_i|<2$. Consider the rank-seven row lattice of
+$[I_7\mid k]$. A rational unit would give the nonzero row
+combination with coefficients $(e_1,\ldots,e_6,-1)$ and final
+coordinate of absolute value at most $2(6B_0+1)\le14B_0$.
+Its squared length is at most $203B_0^2$.
+
+The verifier checks each integer change of basis has determinant
+$\pm1$ and checks the transformed matrix. Let $d_i$ be the
+leading Gram determinants of this basis with $d_0=1$.
+Exact integer arithmetic gives $d_i>(16B_0)^2d_{i-1}$ for
+all $i$. The ratios are the squared Gram--Schmidt lengths.
+Project a nonzero lattice vector off the rows preceding its
+last nonzero coefficient. The projection is an integer multiple
+of the corresponding orthogonalized row. Its squared length is
+therefore greater than $256B_0^2$, a contradiction. No quality
+estimate for LLL is used. The smallest integer part of the
+base-ten logarithm of the squared lengths is 265. This proves
+the theorem.
+
+\paragraph{Scope of verification.}
+The proof uses computer-assisted inequalities, finite permutations
+and exact integer arithmetic. Lean checks selected arithmetic
+and logical steps. The interval, monodromy and lattice checks
+are external to Lean.
+
+\paragraph{References.}
+[1] S. Wewers, \emph{Three point covers with bad reduction},
+J. Amer. Math. Soc. 16 (2003), section 1.1.1,
+doi:10.1090/S0894-0347-03-00435-1.
+[2] P. L. Duren, \emph{Univalent Functions}, Springer, 1983,
+growth theorem for normalized univalent functions on the disc.
+\end{document}

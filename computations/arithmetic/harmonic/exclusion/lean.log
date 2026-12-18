@@ -1,0 +1,66 @@
+[DEBUG:A] lean_main entered, argc=4
+[DEBUG:A] argv[0]=/tmp/lsphere/bin/check.js
+[DEBUG:A] argv[1]=-j2
+[DEBUG:A] argv[2]=-DElab.async=false
+[DEBUG:A] argv[3]=Fibre.lean
+[DEBUG:C] About to create lean::initializer
+[DEBUG:INIT] lean_initialize() started
+[DEBUG:INIT] save_stack_info() done
+[DEBUG:INIT] initialize_util_module() done
+[DEBUG:INIT] About to initialize_Init...
+[DEBUG:INIT] initialize_Init() done
+[DEBUG:INIT] About to initialize_Std...
+[DEBUG:INIT] initialize_Std() done
+[DEBUG:INIT] About to initialize_Lean...
+[DEBUG:INIT] initialize_Lean() done
+[DEBUG:INIT] initialize_kernel_module() done
+[DEBUG:INIT] lean_initialize() completed successfully
+[DEBUG:C] lean::initializer completed successfully
+[DEBUG:D] About to call init_search_path()
+[DEBUG:D] init_search_path() completed successfully
+[DEBUG:E] lean_enable_initializer_execution completed
+[DEBUG:E] Creating shell options
+[DEBUG:E] Shell options created, processing command line
+[DEBUG:E] getopt_long returned: 106
+[DEBUG:E] getopt_long returned: 68
+[DEBUG:E] getopt_long returned: -1
+[DEBUG:E] About to call io_mark_end_initialization
+[DEBUG:E] Creating scoped_task_manager
+[DEBUG:E] scoped_task_manager created
+[DEBUG:E] About to call run_shell_main with argc=1
+[DEBUG:F] shell_main arg[0]=Fibre.lean
+[DEBUG:F] Checking if input file exists: Fibre.lean
+[DEBUG:F] Input file exists, size: 1324 bytes
+[DEBUG:F] Input file content (first 200 chars): prelude
+import Init.Core
+import Init.Data.Int.Basic
+import Init.Tactics
+import Init.Omega
+import Init.Data.Nat.Lemmas
+namespace Fibre
+
+theorem weights :
+    4*15 = 2*5*6 ∧ 6*15 = 2*3*15 ∧
+    18*15 = 
+[DEBUG:G] run_shell_main entered, building args list
+[DEBUG:G] Args list built, preparing arguments...
+[DEBUG:G] Calling args.steal()...
+[DEBUG:G] args.steal() returned: 14743056
+[DEBUG:G] Calling shell_opts.to_obj_arg()...
+[DEBUG:G] shell_opts.to_obj_arg() returned: 14754400
+[DEBUG:G] Now calling lean_shell_main...
+[DEBUG:I] fileName = Fibre.lean
+[DEBUG:I] Reading file contents
+[DEBUG:I] contents length = 1186
+[DEBUG:J] Loading module setup
+[DEBUG:J] setup? = false
+[DEBUG:J] mainModuleName = Fibre
+[DEBUG:K] Calling Elab.runFrontend
+[DEBUG:L] runFrontend entered
+[DEBUG:L] fileName = Fibre.lean, mainModuleName = Fibre
+[DEBUG:M] About to call Language.Lean.process
+[DEBUG:M] Language.Lean.process completed
+[DEBUG:N] About to run and report snapshots
+[DEBUG:IMPORT] Emscripten detected, using level = Lean.OLeanLevel.exported
+[DEBUG:N] Reporting complete, hasErrors = false
+[DEBUG:K] runFrontend completed, env? = true

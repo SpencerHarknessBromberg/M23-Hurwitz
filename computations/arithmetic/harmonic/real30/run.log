@@ -1,0 +1,15 @@
+PASS exact degree 4,5,15 maps over Q[b]/(8b^2+11b+8), degree 3 is z^3
+real 30 [Counter({5: 46, 4: 41, 7: 38, 2: 21, 3: 16, 11: 12, 8: 12, 1: 2}), Counter({5: 46, 4: 41, 7: 38, 2: 21, 3: 16, 11: 12, 8: 12, 1: 2})]
+boundary 1 full (width,node) [((5, 15), 10), ((7, 14), 6), ((11, 11), 12)] bad cusp counts [(2, 188), (7, 74), (11, 88), (23, 28)]
+boundary inf full (width,node) [((5, 15), 10), ((7, 14), 6), ((11, 11), 12)] bad cusp counts [(2, 188), (7, 74), (11, 88), (23, 28)]
+real 26 [Counter({3: 178, 2: 136, 5: 30, 1: 24}), Counter({5: 46, 4: 41, 7: 38, 2: 21, 3: 16, 11: 12, 8: 12, 1: 2})]
+boundary 0 full (width,node) [((3, 6), 140), ((5, 5), 30)] bad cusp counts [(2, 368), (7, 294), (11, 294), (23, 170)]
+real 26 [Counter({3: 178, 2: 136, 5: 30, 1: 24}), Counter({5: 46, 4: 41, 7: 38, 2: 21, 3: 16, 11: 12, 8: 12, 1: 2})]
+width one [144, 891] real pairs [(27, 385), (64, 331), (95, 663), (193, 517), (284, 879), (301, 363), (310, 375), (431, 929), (522, 837), (541, 740), (544, 578), (666, 748), (872, 975), (874, 963), (946, 966)]
+real profiles Counter({(7, 7, 7, 7): 30})
+max path 15
+PASS
+PASS real branch profiles and rooted paths
+cusp 144 twist identification (21, 18, 9, 11, 5, 8, 12, 6, 4, 15, 10, 13, 7, 3, 1, 2, 16, 17, 14, 0, 20, 19, 22) fixed degree-15 nodes [[4, 8, 5], [6, 12, 7]]
+cusp 891 twist identification (20, 14, 15, 12, 8, 4, 7, 11, 5, 2, 3, 6, 10, 13, 16, 9, 1, 0, 18, 19, 17, 21, 22) fixed degree-15 nodes [[4, 8, 5], [6, 11, 7]]
+PASS conjugate pole frames and irrational perturbation, toy degree 3
